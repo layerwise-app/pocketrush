@@ -1,0 +1,7 @@
+// Drives over boost pads with the real keyboard path and captures them: node scripts/verify/pads.mjs
+import { launch, open, ready, OUT } from './browser.mjs';
+const b = await launch(), p = await open(b, '/' + (process.argv[2] ? '?' + process.argv[2] : '')); await ready(p); await p.evaluate(() => void window.pocketRush.solo('practice')); await p.waitForFunction(() => window.pocketRush.session?.sim.phase === 'race', null, { timeout: 20000 });
+await p.evaluate(() => { const s = window.pocketRush.session.sim; s.states[0].safeS = 1005; s.states[0].safeLat = -6; s.respawn(0); }); await p.waitForTimeout(150); await p.screenshot({ path: `${OUT}/pad-near.png` });
+await p.evaluate(() => { window.pads = 0; window.top_ = 0; window.pocketRush.eventCbs.add((e) => { if (e.type === 'pad') window.pads++; }); window.pocketRush.frameCbs.add(() => { window.top_ = Math.max(window.top_, window.pocketRush.session.sim.views[0].speed); }); });
+await p.evaluate(() => { const s = window.pocketRush.session.sim; s.states[0].safeS = 1005; s.states[0].safeLat = -6; s.respawn(0); }); await p.keyboard.down('ArrowUp'); await p.waitForTimeout(650); await p.screenshot({ path: `${OUT}/pad-boost.png` }); await p.keyboard.up('ArrowUp');
+console.log(await p.evaluate(() => ({ pads: window.pads, top: +window.top_.toFixed(1), fov: +window.pocketRush.stage.camera.fov.toFixed(1), backend: window.pocketRush.stage.backend })), p.errors); await b.close();

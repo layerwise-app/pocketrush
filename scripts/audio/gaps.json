@@ -1,0 +1,16 @@
+[
+ "No cleared recording of a racing kart under load was found. The on-load bands (engine-low/mid/high) are a real two-stroke dirt bike being ridden, from a USC archive transfer of 35mm magnetic film; it is band-limited and a little noisy.",
+ "The engine set is not one engine: idle is a different motorcycle (Yamaha), engine-start is a third motorcycle, and engine-coast-low/high plus engine-lift are a Tomos D9 50 cc racing motorcycle. Timbre changes on throttle lift and between idle and low.",
+ "No steady held-rpm takes exist: low, mid and high each come from one 0.8-1.0 s on-throttle passage whose pitch was flattened by resampling and extended by cycle-aligned crossfades, so a faint repeating texture is possible. The coast bands are steady unloaded running of a stationary engine (84 and 116 Hz), not deceleration in gear; the true throttle-off decay is in engine-lift.",
+ "There is no on-load recording between idle (41 Hz) and low (103 Hz), and none above 147 Hz. Expect idle at up to about 1.5x and low down to about 0.65x to meet; engine-high must be pitched up for top speed.",
+ "engine-pop-1/2 are car backfires with natural reverberation, not a kart exhaust.",
+ "tire-scrub is a car sliding on dirt with no engine; no rubber-on-wood scrub was found. drift and skid-1/2 are car tyres.",
+ "roll-wood layers a hallway cart with a bowling ball on a wooden lane; no toy wheel or skateboard on wood was cleared.",
+ "rail-scrape is car-body metal scraping from a sideswipe effect.",
+ "magnet-loop is the hum of a mains transformer, not a magnet device.",
+ "whisk is an electric hand mixer beating batter; no hand whisk in a metal bowl was cleared.",
+ "butter is a wet mud footstep; berry-hit is a plop from a CC0 effects pack.",
+ "impact-plastic is a plastic case and plastic bin lids, not toy karts.",
+ "star-1 is a struck triangle, respawn a small chime, finish three strikes of a boxing bell: single struck objects, not music.",
+ "The faint continuous kitchen loops are appliance and flat recordings, not one matching kitchen."
+]

@@ -23,11 +23,11 @@ type Site = {
 
 /** What search engines and link previews read about this site. */
 export const site: Site = {
-  name: 'My App',
-  description: 'Built with Layerwise',
+  name: 'Pocket Rush',
+  description: 'Race wind-up karts around a kitchen table. Drift, hop and throw berries, solo or with up to eight friends in a private room.',
   url: '',
-  image: '',
-  imageAlt: '',
+  image: '/og-image.jpg',
+  imageAlt: 'Nori the black cat racing a turquoise kart around the kitchen-table track',
   googleSiteVerification: ''
 };
 

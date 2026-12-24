@@ -1,0 +1,2 @@
+// Renders public/og-image.jpg from the live title scene.
+import { launch, open, ready } from './browser.mjs'; const b = await launch(), p = await open(b, '/', { width: 1200, height: 630 }); await ready(p); await p.addStyleTag({ content: '.pr-modes,.pr-links,.pr-racers{display:none!important}.pr-logo{font-size:132px!important}' }); await p.waitForTimeout(700); await p.screenshot({ path: 'public/og-image.jpg', type: 'jpeg', quality: 86 }); await b.close();

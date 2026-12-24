@@ -1,0 +1,1150 @@
+{
+  "sounds": {
+    "engine-idle": {
+      "file": "audio/engine-idle.flac",
+      "loop": true,
+      "gainDb": -6,
+      "baseHz": 41.0,
+      "durationSec": 2.3423,
+      "source": "usc-yamaha",
+      "edits": "Close idle passage; pitch flattened, cycle-aligned crossfade loop; loudness-matched (K-weighted); 44.1 kHz mono, rms -20 dBFS"
+    },
+    "engine-low": {
+      "file": "audio/engine-low.flac",
+      "loop": true,
+      "gainDb": 0,
+      "baseHz": 103.0,
+      "durationSec": 2.5234,
+      "source": "usc-dirtbike",
+      "edits": "On-throttle pull; pitch flattened to 103 Hz, cycle-aligned chunk loop; loudness-matched (K-weighted); 44.1 kHz mono, rms -20 dBFS"
+    },
+    "engine-mid": {
+      "file": "audio/engine-mid.flac",
+      "loop": true,
+      "gainDb": 0,
+      "baseHz": 123.9,
+      "durationSec": 2.4218,
+      "source": "usc-dirtbike",
+      "edits": "On-throttle pull; pitch flattened to 124 Hz, cycle-aligned chunk loop; loudness-matched (K-weighted); 44.1 kHz mono, rms -20 dBFS"
+    },
+    "engine-high": {
+      "file": "audio/engine-high.flac",
+      "loop": true,
+      "gainDb": 0,
+      "baseHz": 147.0,
+      "durationSec": 2.449,
+      "source": "usc-dirtbike",
+      "edits": "Held on-throttle passage; pitch flattened to 147 Hz, cycle-aligned chunk loop; loudness-matched (K-weighted); 44.1 kHz mono, rms -20 dBFS"
+    },
+    "engine-coast-low": {
+      "file": "audio/engine-coast-low.flac",
+      "loop": true,
+      "gainDb": -3,
+      "baseHz": 84.0,
+      "durationSec": 2.6667,
+      "source": "wws-tomos-d9",
+      "edits": "Steady unloaded running, stationary; high shelf -9 dB at 2.2 kHz, pitch flattened, cycle-aligned chunk loop; loudness-matched (K-weighted); 44.1 kHz mono, rms -22 dBFS"
+    },
+    "engine-coast-high": {
+      "file": "audio/engine-coast-high.flac",
+      "loop": true,
+      "gainDb": -3,
+      "baseHz": 116.1,
+      "durationSec": 2.4816,
+      "source": "wws-tomos-d9",
+      "edits": "Steady unloaded higher-rpm running, stationary; pitch flattened to 116 Hz, high shelf -9 dB at 2.2 kHz, cycle-aligned chunk loop; loudness-matched (K-weighted); 44.1 kHz mono, rms -22 dBFS"
+    },
+    "tire-scrub": {
+      "file": "audio/tire-scrub.flac",
+      "loop": true,
+      "gainDb": -4,
+      "durationSec": 2.0,
+      "source": "usc-dirtskid",
+      "edits": "Steady part of the skid, levelled, crossfade loop; 44.1 kHz mono, rms -20 dBFS"
+    },
+    "drift": {
+      "file": "audio/drift.flac",
+      "loop": true,
+      "gainDb": -5,
+      "durationSec": 1.414,
+      "source": "bsb-2371",
+      "edits": "Sustained squeal, levelled, phase-matched crossfade loop; 44.1 kHz mono, rms -20 dBFS"
+    },
+    "roll-wood": {
+      "file": "audio/roll-wood.flac",
+      "loop": true,
+      "gainDb": -6,
+      "durationSec": 4.0,
+      "source": "usc-cart",
+      "edits": "Rolling cart layered with a ball rolling on a wooden lane, levelled, crossfade loop; 44.1 kHz mono, rms -22 dBFS",
+      "extraSources": [
+        "usc-bowling"
+      ]
+    },
+    "rail-scrape": {
+      "file": "audio/rail-scrape.flac",
+      "loop": true,
+      "gainDb": -4,
+      "durationSec": 2.5,
+      "source": "usc-sideswipe",
+      "edits": "Long metal scrape, high-passed at 250 Hz, levelled, crossfade loop; 44.1 kHz mono, rms -20 dBFS"
+    },
+    "jet-burn": {
+      "file": "audio/jet-burn.flac",
+      "loop": true,
+      "gainDb": -3,
+      "durationSec": 3.0,
+      "source": "usc-flamethrower",
+      "edits": "Flame thrower layered with torch hiss, crossfade loop; 44.1 kHz mono, rms -20 dBFS",
+      "extraSources": [
+        "usc-torch"
+      ]
+    },
+    "magnet-loop": {
+      "file": "audio/magnet-loop.flac",
+      "loop": true,
+      "gainDb": -8,
+      "durationSec": 2.0003,
+      "source": "bsb-2437",
+      "edits": "Steady hum, phase-matched crossfade loop; 44.1 kHz mono, rms -24 dBFS"
+    },
+    "ambience-room": {
+      "file": "audio/ambience-room.flac",
+      "loop": true,
+      "gainDb": 0,
+      "durationSec": 24.0,
+      "source": "bsb-2387",
+      "edits": "Quiet passage, stereo, crossfade loop; 44.1 kHz stereo, rms -38 dBFS"
+    },
+    "ambience-hum": {
+      "file": "audio/ambience-hum.flac",
+      "loop": true,
+      "gainDb": -6,
+      "durationSec": 7.3933,
+      "source": "bsb-1157",
+      "edits": "Steady motor hum, phase-matched crossfade loop; 44.1 kHz mono, rms -28 dBFS"
+    },
+    "engine-start": {
+      "file": "audio/engine-start.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 1.9,
+      "source": "bsb-0281",
+      "edits": "cut 0.3-2.2 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "engine-lift": {
+      "file": "audio/engine-lift.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 1.5,
+      "source": "wws-tomos-d9",
+      "edits": "cut 34.9-36.4 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "engine-pop-1": {
+      "file": "audio/engine-pop-1.m4a",
+      "loop": false,
+      "gainDb": -4,
+      "durationSec": 0.523,
+      "source": "usc-backfire",
+      "edits": "cut 0-0.55 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "engine-pop-2": {
+      "file": "audio/engine-pop-2.m4a",
+      "loop": false,
+      "gainDb": -4,
+      "durationSec": 0.536,
+      "source": "usc-backfire",
+      "edits": "cut 3.97-4.52 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "impact-wood-1": {
+      "file": "audio/impact-wood-1.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 0.28,
+      "source": "oga-woodmetal",
+      "edits": "file wood_hit_07.ogg; cut 0-0.3 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "impact-wood-2": {
+      "file": "audio/impact-wood-2.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 0.236,
+      "source": "oga-woodmetal",
+      "edits": "file wood_hit_09.ogg; cut 0-0.3 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "impact-wood-3": {
+      "file": "audio/impact-wood-3.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 0.245,
+      "source": "oga-woodmetal",
+      "edits": "file wood_hit_05.ogg; cut 0-0.3 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "impact-metal-1": {
+      "file": "audio/impact-metal-1.m4a",
+      "loop": false,
+      "gainDb": -3,
+      "durationSec": 1.0,
+      "source": "oga-pans",
+      "edits": "file cast iron clangs - Marker #4.wav; cut 0-1 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "impact-metal-2": {
+      "file": "audio/impact-metal-2.m4a",
+      "loop": false,
+      "gainDb": -3,
+      "durationSec": 1.0,
+      "source": "oga-pans",
+      "edits": "file cast iron clangs - Marker #6.wav; cut 0-1 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "impact-metal-3": {
+      "file": "audio/impact-metal-3.m4a",
+      "loop": false,
+      "gainDb": -3,
+      "durationSec": 0.999,
+      "source": "oga-pans",
+      "edits": "file cast iron clangs - Marker #16.wav; cut 0-1 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "impact-plastic-1": {
+      "file": "audio/impact-plastic-1.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 0.269,
+      "source": "bsb-0801",
+      "edits": "cut 7.695-7.965 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "impact-plastic-2": {
+      "file": "audio/impact-plastic-2.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 0.399,
+      "source": "bsb-2895",
+      "edits": "cut 0.22-0.64 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "impact-plastic-3": {
+      "file": "audio/impact-plastic-3.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 0.381,
+      "source": "bsb-2896",
+      "edits": "cut 0.22-0.62 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "impact-soft-1": {
+      "file": "audio/impact-soft-1.m4a",
+      "loop": false,
+      "gainDb": -2,
+      "durationSec": 0.281,
+      "source": "bsb-1825",
+      "edits": "cut 0.04-0.34 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "impact-soft-2": {
+      "file": "audio/impact-soft-2.m4a",
+      "loop": false,
+      "gainDb": -2,
+      "durationSec": 0.275,
+      "source": "bsb-1839",
+      "edits": "cut 0.84-1.14 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "land-1": {
+      "file": "audio/land-1.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 0.376,
+      "source": "bsb-1841",
+      "edits": "cut 0.56-0.96 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "land-2": {
+      "file": "audio/land-2.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 0.325,
+      "source": "bsb-1836",
+      "edits": "cut 0.39-0.74 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "skid-1": {
+      "file": "audio/skid-1.m4a",
+      "loop": false,
+      "gainDb": -5,
+      "durationSec": 0.95,
+      "source": "bsb-2370",
+      "edits": "cut 0.14-1.09 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "skid-2": {
+      "file": "audio/skid-2.m4a",
+      "loop": false,
+      "gainDb": -5,
+      "durationSec": 1.3,
+      "source": "bsb-2369",
+      "edits": "cut 0.12-1.42 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "jet-ignite": {
+      "file": "audio/jet-ignite.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 0.97,
+      "source": "usc-flare",
+      "edits": "cut 0.22-1.22 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "boost-release": {
+      "file": "audio/boost-release.m4a",
+      "loop": false,
+      "gainDb": -2,
+      "durationSec": 0.927,
+      "source": "usc-launch",
+      "edits": "cut 0.05-1 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "charge-tick": {
+      "file": "audio/charge-tick.m4a",
+      "loop": false,
+      "gainDb": -6,
+      "durationSec": 0.09,
+      "source": "bsb-1824",
+      "edits": "cut 1.477-1.567 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "star-1": {
+      "file": "audio/star-1.m4a",
+      "loop": false,
+      "gainDb": -6,
+      "durationSec": 0.892,
+      "source": "bsb-1689",
+      "edits": "cut 0.01-0.91 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "star-2": {
+      "file": "audio/star-2.m4a",
+      "loop": false,
+      "gainDb": -6,
+      "durationSec": 0.594,
+      "source": "bsb-1335",
+      "edits": "cut 0.03-0.63 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "star-3": {
+      "file": "audio/star-3.m4a",
+      "loop": false,
+      "gainDb": -6,
+      "durationSec": 0.588,
+      "source": "bsb-1333",
+      "edits": "cut 0.02-0.62 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "itembox": {
+      "file": "audio/itembox.m4a",
+      "loop": false,
+      "gainDb": -2,
+      "durationSec": 0.568,
+      "source": "oga-woodmetal",
+      "edits": "file wood_breaking_02.ogg; cut 0-0.6 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "item-roll": {
+      "file": "audio/item-roll.m4a",
+      "loop": false,
+      "gainDb": -6,
+      "durationSec": 1.2,
+      "source": "bsb-0316",
+      "edits": "cut 1-2.2 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "item-ready": {
+      "file": "audio/item-ready.m4a",
+      "loop": false,
+      "gainDb": -5,
+      "durationSec": 0.99,
+      "source": "bsb-1631",
+      "edits": "cut 0.02-1.02 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "butter": {
+      "file": "audio/butter.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 0.497,
+      "source": "bsb-0495",
+      "edits": "cut 6.46-6.96 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "shield-up": {
+      "file": "audio/shield-up.m4a",
+      "loop": false,
+      "gainDb": -3,
+      "durationSec": 0.4,
+      "source": "bsb-1801",
+      "edits": "cut 0.24-0.64 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "shield-hit": {
+      "file": "audio/shield-hit.m4a",
+      "loop": false,
+      "gainDb": -3,
+      "durationSec": 0.8,
+      "source": "bsb-0379",
+      "edits": "cut 0-0.8 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "berry-launch": {
+      "file": "audio/berry-launch.m4a",
+      "loop": false,
+      "gainDb": -2,
+      "durationSec": 0.236,
+      "source": "bsb-0648",
+      "edits": "cut 0.22-0.47 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "berry-bounce-1": {
+      "file": "audio/berry-bounce-1.m4a",
+      "loop": false,
+      "gainDb": -4,
+      "durationSec": 0.182,
+      "source": "bsb-1045",
+      "edits": "cut 0.16-0.36 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "berry-bounce-2": {
+      "file": "audio/berry-bounce-2.m4a",
+      "loop": false,
+      "gainDb": -4,
+      "durationSec": 0.181,
+      "source": "bsb-1045",
+      "edits": "cut 3.09-3.29 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "berry-hit": {
+      "file": "audio/berry-hit.m4a",
+      "loop": false,
+      "gainDb": 0,
+      "durationSec": 0.264,
+      "source": "oga-sfx1",
+      "edits": "file plop_02.ogg; cut 0.095-0.395 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "whisk": {
+      "file": "audio/whisk.m4a",
+      "loop": false,
+      "gainDb": -5,
+      "durationSec": 1.0,
+      "source": "bsb-1754",
+      "edits": "cut 5-6 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "whoosh-1": {
+      "file": "audio/whoosh-1.m4a",
+      "loop": false,
+      "gainDb": -4,
+      "durationSec": 0.346,
+      "source": "bsb-1795",
+      "edits": "cut 0.26-0.61 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "whoosh-2": {
+      "file": "audio/whoosh-2.m4a",
+      "loop": false,
+      "gainDb": -4,
+      "durationSec": 0.275,
+      "source": "bsb-1798",
+      "edits": "cut 0.15-0.45 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "fall": {
+      "file": "audio/fall.m4a",
+      "loop": false,
+      "gainDb": -3,
+      "durationSec": 0.955,
+      "source": "bsb-1796",
+      "edits": "cut 0.2-0.7 s, trimmed, faded, mono, peak -3 dBFS, slowed to 0.5x by resampling"
+    },
+    "respawn": {
+      "file": "audio/respawn.m4a",
+      "loop": false,
+      "gainDb": -5,
+      "durationSec": 1.486,
+      "source": "bsb-2086",
+      "edits": "cut 0.14-1.64 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "countdown-tick": {
+      "file": "audio/countdown-tick.m4a",
+      "loop": false,
+      "gainDb": -3,
+      "durationSec": 0.189,
+      "source": "bsb-1588",
+      "edits": "cut 0.02-0.22 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "countdown-go": {
+      "file": "audio/countdown-go.m4a",
+      "loop": false,
+      "gainDb": -3,
+      "durationSec": 1.097,
+      "source": "bsb-2531",
+      "edits": "cut 0.14-1.24 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "lap": {
+      "file": "audio/lap.m4a",
+      "loop": false,
+      "gainDb": -5,
+      "durationSec": 0.895,
+      "source": "bsb-0275",
+      "edits": "cut 0-0.9 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "finish": {
+      "file": "audio/finish.m4a",
+      "loop": false,
+      "gainDb": -3,
+      "durationSec": 2.981,
+      "source": "bsb-1926",
+      "edits": "cut 0.01-3.01 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "ui-move": {
+      "file": "audio/ui-move.m4a",
+      "loop": false,
+      "gainDb": -10,
+      "durationSec": 0.077,
+      "source": "bsb-0613",
+      "edits": "cut 2.924-3.004 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "ui-select": {
+      "file": "audio/ui-select.m4a",
+      "loop": false,
+      "gainDb": -7,
+      "durationSec": 0.078,
+      "source": "bsb-0321",
+      "edits": "cut 0.257-0.337 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "ui-back": {
+      "file": "audio/ui-back.m4a",
+      "loop": false,
+      "gainDb": -9,
+      "durationSec": 0.079,
+      "source": "bsb-2191",
+      "edits": "cut 0-0.1 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "kitchen-clink-1": {
+      "file": "audio/kitchen-clink-1.m4a",
+      "loop": false,
+      "gainDb": -14,
+      "durationSec": 0.525,
+      "source": "bsb-1194",
+      "edits": "cut 3.17-3.72 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "kitchen-clink-2": {
+      "file": "audio/kitchen-clink-2.m4a",
+      "loop": false,
+      "gainDb": -14,
+      "durationSec": 0.386,
+      "source": "bsb-1190",
+      "edits": "cut 9.65-10.05 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "kitchen-clink-3": {
+      "file": "audio/kitchen-clink-3.m4a",
+      "loop": false,
+      "gainDb": -14,
+      "durationSec": 1.082,
+      "source": "bsb-2886",
+      "edits": "cut 0.32-1.42 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "kitchen-pour": {
+      "file": "audio/kitchen-pour.m4a",
+      "loop": false,
+      "gainDb": -14,
+      "durationSec": 3.993,
+      "source": "bsb-1155",
+      "edits": "cut 0.75-4.75 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "kitchen-kettle": {
+      "file": "audio/kitchen-kettle.m4a",
+      "loop": false,
+      "gainDb": -18,
+      "durationSec": 5.0,
+      "source": "bsb-1351",
+      "edits": "cut 9.2-14.2 s, trimmed, faded, mono, peak -3 dBFS"
+    },
+    "kitchen-tap": {
+      "file": "audio/kitchen-tap.m4a",
+      "loop": false,
+      "gainDb": -16,
+      "durationSec": 3.2,
+      "source": "bsb-0652",
+      "edits": "cut 0.38-3.58 s, trimmed, faded, mono, peak -3 dBFS"
+    }
+  },
+  "sources": {
+    "bsb-0275": {
+      "title": "Bell Bike (BigSoundBank no. 275)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s0275.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/0275.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Bell Bike\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-0281": {
+      "title": "Motorcycle (BigSoundBank no. 281)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s0281.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/0281.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Motorcycle\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-0316": {
+      "title": "Rapid rattle (BigSoundBank no. 316)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s0316.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/0316.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Rapid rattle\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-0321": {
+      "title": "Switch (BigSoundBank no. 321)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s0321.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/0321.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Switch\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-0379": {
+      "title": "Aluminum lid 20 cm (BigSoundBank no. 379)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s0379.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/0379.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Aluminum lid 20 cm\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-0495": {
+      "title": "Steps in the Mud (BigSoundBank no. 495)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s0495.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/0495.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Steps in the Mud\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-0613": {
+      "title": "Pen click (BigSoundBank no. 613)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s0613.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/0613.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Pen click\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-0648": {
+      "title": "Champagne cork (BigSoundBank no. 648)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s0648.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/0648.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Champagne cork\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-0652": {
+      "title": "Faucet (BigSoundBank no. 652)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s0652.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/0652.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Faucet\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-0801": {
+      "title": "Plastic suitcase (BigSoundBank no. 801)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s0801.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/0801.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Plastic suitcase\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1045": {
+      "title": "Ball Rebounds (BigSoundBank no. 1045)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1045.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1045.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Ball Rebounds\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1155": {
+      "title": "Hot water in mug (BigSoundBank no. 1155)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1155.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1155.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Hot water in mug\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1157": {
+      "title": "Fridge (BigSoundBank no. 1157)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1157.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1157.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Fridge\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1190": {
+      "title": "Small plate, set on table (BigSoundBank no. 1190)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1190.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1190.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Small plate, set on table\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1194": {
+      "title": "Teaspoon, placed on a plate (BigSoundBank no. 1194)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1194.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1194.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Teaspoon, placed on a plate\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1333": {
+      "title": "Cheers, big red wine glass (BigSoundBank no. 1333)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1333.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1333.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Cheers, big red wine glass\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1335": {
+      "title": "Cheers, Champagne Flute (BigSoundBank no. 1335)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1335.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1335.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Cheers, Champagne Flute\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1351": {
+      "title": "Whistling kettle (BigSoundBank no. 1351)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1351.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1351.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Whistling kettle\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1588": {
+      "title": "Gavel, 1 blow (BigSoundBank no. 1588)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1588.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1588.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Gavel, 1 blow\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1631": {
+      "title": "Microwave Bell (BigSoundBank no. 1631)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1631.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1631.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Microwave Bell\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1689": {
+      "title": "Triangle (BigSoundBank no. 1689)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1689.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1689.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Triangle\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1754": {
+      "title": "Electric hand mixer (BigSoundBank no. 1754)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1754.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1754.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Electric hand mixer\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1795": {
+      "title": "Whoosh (long rope) (BigSoundBank no. 1795)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1795.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1795.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Whoosh (long rope)\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1796": {
+      "title": "Whoosh (long rope) (BigSoundBank no. 1796)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1796.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1796.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Whoosh (long rope)\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1798": {
+      "title": "Whoosh (large bamboo stick) (BigSoundBank no. 1798)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1798.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1798.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Whoosh (large bamboo stick)\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1801": {
+      "title": "Whoosh (metal tube) (BigSoundBank no. 1801)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1801.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1801.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Whoosh (metal tube)\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1824": {
+      "title": "Ratchet tensioner (BigSoundBank no. 1824)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1824.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1824.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Ratchet tensioner\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1825": {
+      "title": "Balloon against wall (BigSoundBank no. 1825)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1825.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1825.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Balloon against wall\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1836": {
+      "title": "Jumping on Concrete (BigSoundBank no. 1836)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1836.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1836.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Jumping on Concrete\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1839": {
+      "title": "Jumping on Grass (BigSoundBank no. 1839)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1839.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1839.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Jumping on Grass\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1841": {
+      "title": "Jumping on wooden pontoon (BigSoundBank no. 1841)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1841.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1841.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Jumping on wooden pontoon\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-1926": {
+      "title": "Boxing bell (BigSoundBank no. 1926)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s1926.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/1926.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Boxing bell\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-2086": {
+      "title": "Chimes \"Dream\" (BigSoundBank no. 2086)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s2086.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/2086.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Chimes \"Dream\"\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-2191": {
+      "title": "Thermostat (BigSoundBank no. 2191)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s2191.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/2191.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Thermostat\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-2369": {
+      "title": "Screeching Tires #2 (BigSoundBank no. 2369)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s2369.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/2369.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Screeching Tires #2\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-2370": {
+      "title": "Screeching Tires #3 (BigSoundBank no. 2370)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s2370.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/2370.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Screeching Tires #3\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-2371": {
+      "title": "Screeching Tires #4 (BigSoundBank no. 2371)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s2371.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/2371.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Screeching Tires #4\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-2387": {
+      "title": "Apartment Closed Window (BigSoundBank no. 2387)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s2387.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/2387.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Apartment Closed Window\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-2437": {
+      "title": "Electric transformer (BigSoundBank no. 2437)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s2437.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/2437.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Electric transformer\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-2531": {
+      "title": "Counter Bell (BigSoundBank no. 2531)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s2531.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/2531.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Counter Bell\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-2886": {
+      "title": "Clink of glass, Toast (BigSoundBank no. 2886)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s2886.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/2886.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Clink of glass, Toast\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-2895": {
+      "title": "Plastic cover (BigSoundBank no. 2895)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s2895.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/2895.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Plastic cover\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "bsb-2896": {
+      "title": "Plastic cover (BigSoundBank no. 2896)",
+      "author": "Joseph SARDIN - BigSoundBank.com",
+      "url": "https://bigsoundbank.com/s2896.html",
+      "downloadUrl": "https://bigsoundbank.com/UPLOAD/bwf-en/2896.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Plastic cover\" by Joseph SARDIN, BigSoundBank.com (CC0; credit optional)",
+      "provenance": "Sound's own page states 'License CC0 (public domain)' and that the author intentionally releases it under CC0; the build re-checks that text. Recorded by the site's author."
+    },
+    "oga-pans": {
+      "title": "33 metal clang sounds from cast iron pans",
+      "author": "bart",
+      "url": "https://opengameart.org/content/33-metal-clang-sounds-cast-iron-pans",
+      "downloadUrl": "https://opengameart.org/sites/default/files/cast_iron_clangs.7z",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"33 metal clang sounds from cast iron pans\" by bart, OpenGameArt.org (CC0; credit optional)",
+      "provenance": "Asset page licence field reads CC0 only (re-checked by the build). Author's own recordings of cast iron pots."
+    },
+    "oga-sfx1": {
+      "title": "100 CC0 SFX",
+      "author": "rubberduck",
+      "url": "https://opengameart.org/content/100-cc0-sfx",
+      "downloadUrl": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"100 CC0 SFX\" by rubberduck, OpenGameArt.org (CC0; credit optional)",
+      "provenance": "Asset page licence field reads CC0 only (re-checked by the build). Author states the sounds were recorded with an android device."
+    },
+    "oga-woodmetal": {
+      "title": "100 CC0 metal and wood SFX",
+      "author": "rubberduck",
+      "url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "downloadUrl": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"100 CC0 metal and wood SFX\" by rubberduck, OpenGameArt.org (CC0; credit optional)",
+      "provenance": "Asset page licence field reads CC0 only (re-checked by the build). Author presents the pack as his own; no third-party origin is named."
+    },
+    "usc-backfire": {
+      "title": "Car backfires; reverberant",
+      "author": "Sunset Editorial / USC Cinema, digitised by Craig Smith (USC)",
+      "url": "https://archive.org/details/SSE_Library_MOTORS",
+      "downloadUrl": "https://archive.org/download/SSE_Library_MOTORS/COMBUSTION/MOTRComb-BACKFIRE_Car%20backfires%3B%20reverberant_CS_USC.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Car backfires; reverberant\", Sunset Editorial collection, USC Hugh M. Hefner Moving Image Archive / Craig Smith (CC0; credit optional)",
+      "provenance": "archive.org item metadata (usc-sound-effect-archive) and its parent item sound-effect-libraries-red-gold-sunset-editorial both carry CC0 1.0; the parent describes the donation to USC Cinema and Craig Smith's transfer from 35mm mag. The build re-checks the item's licence field."
+    },
+    "usc-bowling": {
+      "title": "Bowling Ball",
+      "author": "Sunset Editorial / USC Cinema, digitised by Craig Smith (USC)",
+      "url": "https://archive.org/details/SSE_Library_SPORTS",
+      "downloadUrl": "https://archive.org/download/SSE_Library_SPORTS/INDOOR/SPRTIndor_Bowling%20Ball_CS_USC.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Bowling Ball\", Sunset Editorial collection, USC Hugh M. Hefner Moving Image Archive / Craig Smith (CC0; credit optional)",
+      "provenance": "archive.org item metadata (usc-sound-effect-archive) and its parent item sound-effect-libraries-red-gold-sunset-editorial both carry CC0 1.0; the parent describes the donation to USC Cinema and Craig Smith's transfer from 35mm mag. The build re-checks the item's licence field."
+    },
+    "usc-cart": {
+      "title": "Cart rolling in hallway; 2 takes",
+      "author": "Sunset Editorial / USC Cinema, digitised by Craig Smith (USC)",
+      "url": "https://archive.org/details/SSE_Library_OBJECTS",
+      "downloadUrl": "https://archive.org/download/SSE_Library_OBJECTS/WHEELED/OBJWhled_Cart%20rolling%20in%20hallway%3B%202%20takes_CS_USC.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Cart rolling in hallway; 2 takes\", Sunset Editorial collection, USC Hugh M. Hefner Moving Image Archive / Craig Smith (CC0; credit optional)",
+      "provenance": "archive.org item metadata (usc-sound-effect-archive) and its parent item sound-effect-libraries-red-gold-sunset-editorial both carry CC0 1.0; the parent describes the donation to USC Cinema and Craig Smith's transfer from 35mm mag. The build re-checks the item's licence field."
+    },
+    "usc-dirtbike": {
+      "title": "2 Stroke dirt bike; small motorcycle",
+      "author": "Sunset Editorial / USC Cinema, digitised by Craig Smith (USC)",
+      "url": "https://archive.org/details/SSE_Library_VEHICLES",
+      "downloadUrl": "https://archive.org/download/SSE_Library_VEHICLES/MOTORCYCLE/VEHMoto_2%20Stroke%20dirt%20bike%3B%20small%20motorcycle_CS_USC.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"2 Stroke dirt bike; small motorcycle\", Sunset Editorial collection, USC Hugh M. Hefner Moving Image Archive / Craig Smith (CC0; credit optional)",
+      "provenance": "archive.org item metadata (usc-sound-effect-archive) and its parent item sound-effect-libraries-red-gold-sunset-editorial both carry CC0 1.0; the parent describes the donation to USC Cinema and Craig Smith's transfer from 35mm mag. The build re-checks the item's licence field."
+    },
+    "usc-dirtskid": {
+      "title": "Car skid on dirt; no engine",
+      "author": "Sunset Editorial / USC Cinema, digitised by Craig Smith (USC)",
+      "url": "https://archive.org/details/SSE_Library_VEHICLES",
+      "downloadUrl": "https://archive.org/download/SSE_Library_VEHICLES/SKID/VEHSkid_Car%20skid%20on%20dirt%3B%20no%20engine_CS_USC.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Car skid on dirt; no engine\", Sunset Editorial collection, USC Hugh M. Hefner Moving Image Archive / Craig Smith (CC0; credit optional)",
+      "provenance": "archive.org item metadata (usc-sound-effect-archive) and its parent item sound-effect-libraries-red-gold-sunset-editorial both carry CC0 1.0; the parent describes the donation to USC Cinema and Craig Smith's transfer from 35mm mag. The build re-checks the item's licence field."
+    },
+    "usc-flamethrower": {
+      "title": "Flame thrower",
+      "author": "Sunset Editorial / USC Cinema, digitised by Craig Smith (USC)",
+      "url": "https://archive.org/details/SSE_Library_FIRE",
+      "downloadUrl": "https://archive.org/download/SSE_Library_FIRE/BURST/FIREBrst_Flame%20thrower_CS_USC.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Flame thrower\", Sunset Editorial collection, USC Hugh M. Hefner Moving Image Archive / Craig Smith (CC0; credit optional)",
+      "provenance": "archive.org item metadata (usc-sound-effect-archive) and its parent item sound-effect-libraries-red-gold-sunset-editorial both carry CC0 1.0; the parent describes the donation to USC Cinema and Craig Smith's transfer from 35mm mag. The build re-checks the item's licence field."
+    },
+    "usc-flare": {
+      "title": "Flare whoosh",
+      "author": "Sunset Editorial / USC Cinema, digitised by Craig Smith (USC)",
+      "url": "https://archive.org/details/SSE_Library_FIRE",
+      "downloadUrl": "https://archive.org/download/SSE_Library_FIRE/WHOOSH/FIREWhsh_Flare%20whoosh_CS_USC.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Flare whoosh\", Sunset Editorial collection, USC Hugh M. Hefner Moving Image Archive / Craig Smith (CC0; credit optional)",
+      "provenance": "archive.org item metadata (usc-sound-effect-archive) and its parent item sound-effect-libraries-red-gold-sunset-editorial both carry CC0 1.0; the parent describes the donation to USC Cinema and Craig Smith's transfer from 35mm mag. The build re-checks the item's licence field."
+    },
+    "usc-launch": {
+      "title": "Fireworks launching swooshes",
+      "author": "Sunset Editorial / USC Cinema, digitised by Craig Smith (USC)",
+      "url": "https://archive.org/details/SSE_Library_SWOOSHES",
+      "downloadUrl": "https://archive.org/download/SSE_Library_SWOOSHES/WHOOSH/WHSH-FIREWORKS_Fireworks%20launching%20swooshes_CS_USC.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Fireworks launching swooshes\", Sunset Editorial collection, USC Hugh M. Hefner Moving Image Archive / Craig Smith (CC0; credit optional)",
+      "provenance": "archive.org item metadata (usc-sound-effect-archive) and its parent item sound-effect-libraries-red-gold-sunset-editorial both carry CC0 1.0; the parent describes the donation to USC Cinema and Craig Smith's transfer from 35mm mag. The build re-checks the item's licence field."
+    },
+    "usc-sideswipe": {
+      "title": "Various side swipes and metallic crashes",
+      "author": "Sunset Editorial / USC Cinema, digitised by Craig Smith (USC)",
+      "url": "https://archive.org/details/SSE_Library_DESTRUCTION",
+      "downloadUrl": "https://archive.org/download/SSE_Library_DESTRUCTION/CRASH%20%26%20DEBRIS/DESTRCrsh_Various%20side%20swipes%20and%20metallic%20crashes%3B_CS_USC.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Various side swipes and metallic crashes\", Sunset Editorial collection, USC Hugh M. Hefner Moving Image Archive / Craig Smith (CC0; credit optional)",
+      "provenance": "archive.org item metadata (usc-sound-effect-archive) and its parent item sound-effect-libraries-red-gold-sunset-editorial both carry CC0 1.0; the parent describes the donation to USC Cinema and Craig Smith's transfer from 35mm mag. The build re-checks the item's licence field."
+    },
+    "usc-torch": {
+      "title": "Acetylene torch; light; then steady hiss",
+      "author": "Sunset Editorial / USC Cinema, digitised by Craig Smith (USC)",
+      "url": "https://archive.org/details/SSE_Library_AIR",
+      "downloadUrl": "https://archive.org/download/SSE_Library_AIR/HISS/AIRHiss_Acetylene%20torch%3B%20light%3B%20then%20steady%20hiss_CS_USC.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Acetylene torch; light; then steady hiss\", Sunset Editorial collection, USC Hugh M. Hefner Moving Image Archive / Craig Smith (CC0; credit optional)",
+      "provenance": "archive.org item metadata (usc-sound-effect-archive) and its parent item sound-effect-libraries-red-gold-sunset-editorial both carry CC0 1.0; the parent describes the donation to USC Cinema and Craig Smith's transfer from 35mm mag. The build re-checks the item's licence field."
+    },
+    "usc-yamaha": {
+      "title": "Yamaha in and stop",
+      "author": "Sunset Editorial / USC Cinema, digitised by Craig Smith (USC)",
+      "url": "https://archive.org/details/SSE_Library_VEHICLES",
+      "downloadUrl": "https://archive.org/download/SSE_Library_VEHICLES/MOTORCYCLE/VEHMoto_Yamaha%20in%20and%20stop_CS_USC.wav",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"Yamaha in and stop\", Sunset Editorial collection, USC Hugh M. Hefner Moving Image Archive / Craig Smith (CC0; credit optional)",
+      "provenance": "archive.org item metadata (usc-sound-effect-archive) and its parent item sound-effect-libraries-red-gold-sunset-editorial both carry CC0 1.0; the parent describes the donation to USC Cinema and Craig Smith's transfer from 35mm mag. The build re-checks the item's licence field."
+    },
+    "wws-tomos-d9": {
+      "title": "WWS MotorcycleTOMOSD-9 (Tomos D9 50 cc racing motorcycle, Technical Museum of Slovenia)",
+      "author": "Work With Sounds / Technical Museum of Slovenia (recordist: Boštjan Troha)",
+      "url": "https://commons.wikimedia.org/wiki/File:WWS_MotorcycleTOMOSD-9.ogg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/WWS_MotorcycleTOMOSD-9.ogg",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"WWS MotorcycleTOMOSD-9\" by Work With Sounds / Technical Museum of Slovenia, via Wikimedia Commons, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); cut, pitch-flattened and looped",
+      "provenance": "Wikimedia Commons file page states CC BY 4.0 with a VRT permission ticket (2014082510012677) covering the Work With Sounds museum project's own field recordings. The build re-checks the licence tag."
+    }
+  },
+  "gaps": [
+    "No cleared recording of a racing kart under load was found. The on-load bands (engine-low/mid/high) are a real two-stroke dirt bike being ridden, from a USC archive transfer of 35mm magnetic film; it is band-limited and a little noisy.",
+    "The engine set is not one engine: idle is a different motorcycle (Yamaha), engine-start is a third motorcycle, and engine-coast-low/high plus engine-lift are a Tomos D9 50 cc racing motorcycle. Timbre changes on throttle lift and between idle and low.",
+    "No steady held-rpm takes exist: low, mid and high each come from one 0.8-1.0 s on-throttle passage whose pitch was flattened by resampling and extended by cycle-aligned crossfades, so a faint repeating texture is possible. The coast bands are steady unloaded running of a stationary engine (84 and 116 Hz), not deceleration in gear; the true throttle-off decay is in engine-lift.",
+    "There is no on-load recording between idle (41 Hz) and low (103 Hz), and none above 147 Hz. Expect idle at up to about 1.5x and low down to about 0.65x to meet; engine-high must be pitched up for top speed.",
+    "engine-pop-1/2 are car backfires with natural reverberation, not a kart exhaust.",
+    "tire-scrub is a car sliding on dirt with no engine; no rubber-on-wood scrub was found. drift and skid-1/2 are car tyres.",
+    "roll-wood layers a hallway cart with a bowling ball on a wooden lane; no toy wheel or skateboard on wood was cleared.",
+    "rail-scrape is car-body metal scraping from a sideswipe effect.",
+    "magnet-loop is the hum of a mains transformer, not a magnet device.",
+    "whisk is an electric hand mixer beating batter; no hand whisk in a metal bowl was cleared.",
+    "butter is a wet mud footstep; berry-hit is a plop from a CC0 effects pack.",
+    "impact-plastic is a plastic case and plastic bin lids, not toy karts.",
+    "star-1 is a struck triangle, respawn a small chime, finish three strikes of a boxing bell: single struck objects, not music.",
+    "The faint continuous kitchen loops are appliance and flat recordings, not one matching kitchen."
+  ]
+}
