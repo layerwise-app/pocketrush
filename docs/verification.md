@@ -2,9 +2,31 @@
 
 24 December 2026. Apple M4, 16 GB, macOS (Darwin 24.6), Google Chrome, production build unless noted. Three.js 0.188.0, Rapier 0.21.0, PeerJS 1.5.5.
 
-## Guards, ramps and flicker update
+## Realistic rendering update
 
-Latest changes. Where figures below differ, these apply.
+Latest changes. Where figures below differ, these apply. Other captures in `docs/captures` show the earlier look; `realistic.jpg` shows this one.
+
+- **Light.** The kitchen's bounced light is path-traced offline (`scripts/assets/light.mjs`) and stored in a 66 x 20 x 50 grid. Used on every tier.
+- **Surfaces.** Scanned oak, walnut, plaster and cloth, lacquered bodywork and metal.
+- **Fur.** Seven of the eight drivers have up to 52,000 separate hair strands each (`src/game/render/hair.ts`), combed, tufted, lit as hair and moved by the wind; fewer are drawn with distance. High, Medium and WebGL2; Low has none. Mint, the frog, stays smooth. This replaced an earlier layered fur.
+- **WebGPU High only.** Screen-space reflections, ambient occlusion, temporal antialiasing, light shafts and per-pixel motion blur. WebGL2 runs the Medium path without these.
+- **Frame time, eight karts, 1920x1080, dev server** (`scripts/verify/perf.mjs`; "uncapped" has vsync off):
+
+| Path | Average | p50 | p99 |
+| --- | --- | --- | --- |
+| High, WebGPU, vsync | 60 FPS | 16.7 ms | 16.8 ms |
+| High, WebGPU, uncapped | 142 FPS | 7.0 ms | 15.0 ms |
+| Medium, WebGPU, uncapped | 247 FPS | 4.0 ms | 12.3 ms |
+| Low, WebGPU, uncapped | 597 FPS | 1.0 ms | 16.7 ms |
+| Medium, WebGL2, uncapped | 148 FPS | 6.6 ms | 11.9 ms |
+
+- An earlier run the same day gave roughly half these uncapped rates on every path (High 64 FPS), including paths that had not changed, so the machine was probably busy then. Treat uncapped figures as a range. Slower machines and larger windows lower the resolution automatically.
+- First visit compiles shaders behind the loading screen: 8.4 s measured once, about 1.5 s afterwards. In a 14 s run, no frame over 40 ms once racing began; entering a race still costs one frame of about 0.3 s, during the countdown.
+- 48 of 48 tests, type-check and build pass. Before the new fur, a full solo race passed, and one two-player race over local WebRTC relay at 60 ms round trip passed with 0 warps.
+- Flicker check, before the new fur: 786 one-frame discs, against 762 before this update.
+- **Pending:** real phones, other GPUs, Safari and Firefox with the new renderer.
+
+## Guards, ramps and flicker update
 
 - **Guards.** Every edge is now guarded; the original art left many open. Added guards copy the original cross-section. All guards collide up to about 3.3 units, taller than the visible 1.3, so a hop cannot clear them. 0 of 316 direct shots and 0 of 120 boosted hops got over. Three eight-bot races had no falls; the previous version had 2 to 5 per race.
 - **Ramps.** Four optional jump ramps. Air time 0.5 to 1.0 s, landing 26 to 53 units on. Pressing hop on the ramp or in the air performs a trick that boosts on landing.

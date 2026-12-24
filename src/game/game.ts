@@ -41,7 +41,7 @@ export class Game {
   /** A hidden host still owns the race, so it keeps stepping without drawing. */
   private background() { const t = performance.now(); this.session?.update(Math.min(0.2, (t - this.last) / 1000)); this.last = t; this.session?.drain(); }
   private async showMenu() {
-    const racers: Racer[] = CAST.map((c) => ({ name: c.name, kart: c.name, bot: true })); const s = new LocalSession(racers, 0, 'practice'); s.sim.phase = 'grid'; for (let i = 0; i < 90; i++) s.sim.step(); s.sim.events.length = 0; s.paused = true; this.menuSession = s; this.session = s; await this.stage.setSession(s); s.update(0); this.focusMenu(); this.stage.camera.layers.set(0);
+    const racers: Racer[] = CAST.map((c) => ({ name: c.name, kart: c.name, bot: true })); const s = new LocalSession(racers, 0, 'practice'); s.sim.phase = 'grid'; for (let i = 0; i < 90; i++) s.sim.step(); s.sim.events.length = 0; s.paused = true; this.menuSession = s; this.session = s; await this.stage.setSession(s); s.update(0); this.focusMenu(); this.stage.camera.layers.set(0); this.stage.camera.layers.enable(2);
   }
   private focusMenu() { const i = CAST.findIndex((c) => c.name === this.state.kart); this.stage.orbit = { yaw: -0.62, focus: i }; }
   pick(kart: KartName) { this.update({ kart }); this.set({ kart }); if (this.stage.orbit) this.focusMenu(); this.room?.setProfile({ name: this.state.settings.name, kart }); }

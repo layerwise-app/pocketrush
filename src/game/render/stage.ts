@@ -12,12 +12,16 @@ import { ChaseCamera } from './camera';
 import { addedGuards, Blobs, boostPads, Flames, jumpRamps, Particles, roadMarks, Skids, SpeedLines } from './effects';
 import { KartModel } from './kart';
 import { time } from './materials';
+import { EYE, inRoom, loadRoomLight, ROOM, roomEnv, SUN } from './light';
+import { pixel } from './hair';
+import { develop, look, photoPipeline } from './post';
+import { loadScans, solidSurface } from './surface';
 
 export type Tier = 'high' | 'medium' | 'low';
-export const TIERS: Record<Tier, { pixel: number; shadow: number; box: number; bloom: boolean; rich: boolean; heat: boolean; lamps: boolean; msaa: boolean; particles: number; detail: number }> = {
-  high: { pixel: 1.5, shadow: 2048, box: 58, bloom: true, rich: true, heat: true, lamps: true, msaa: true, particles: 1, detail: 34 },
-  medium: { pixel: 1.25, shadow: 1536, box: 46, bloom: true, rich: true, heat: false, lamps: true, msaa: true, particles: 0.7, detail: 24 },
-  low: { pixel: 1, shadow: 1024, box: 34, bloom: false, rich: false, heat: false, lamps: false, msaa: false, particles: 0.4, detail: 9 }
+export const TIERS: Record<Tier, { pixel: number; shadow: number; box: number; bloom: boolean; rich: boolean; heat: boolean; /** The full WebGPU frame: occlusion, reflections, temporal antialiasing, light shafts, motion blur. */ photo: boolean; msaa: boolean; particles: number; detail: number }> = {
+  high: { pixel: 1.25, shadow: 2048, box: 58, bloom: true, rich: true, heat: true, photo: true, msaa: false, particles: 1, detail: 34 },
+  medium: { pixel: 1.25, shadow: 1536, box: 46, bloom: true, rich: true, heat: false, photo: false, msaa: true, particles: 0.7, detail: 24 },
+  low: { pixel: 1, shadow: 1024, box: 34, bloom: false, rich: false, heat: false, photo: false, msaa: false, particles: 0.4, detail: 9 }
 };
 const TIER_COLORS = [[1, 0.8, 0.5], [0.3, 0.75, 1], [1, 0.55, 0.12], [1, 0.3, 0.85]] as const;
 const v = new THREE.Vector3(), d = new THREE.Vector3(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), s3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
@@ -26,7 +30,7 @@ const rnd = (a = 1) => (Math.random() - 0.5) * 2 * a;
 export class Stage {
   renderer!: THREE.WebGPURenderer; scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(72, 1, 0.25, 760); chase = new ChaseCamera();
   tier: Tier; backend = ''; adapter = ''; karts: KartModel[] = []; session: Session | null = null; poses: Pose[] = [];
-  private pipeline: THREE.RenderPipeline | null = null; private sun = new THREE.DirectionalLight(0xfff0d8, 2.55); private flames!: Flames; private glow!: Particles; private dust!: Particles; private skids = new Skids(); private blobs = new Blobs(8); private lines = new SpeedLines(); private rush = uniform(0); private rushNow = 0;
+  private pipeline: THREE.RenderPipeline | null = null; private sun = new THREE.DirectionalLight(); private flames!: Flames; private glow!: Particles; private dust!: Particles; private skids = new Skids(); private blobs = new Blobs(8); private lines = new SpeedLines(); private rush = uniform(0); look = look(); private photo: ReturnType<typeof photoPipeline> | null = null; private rushNow = 0;
   private boxes!: THREE.InstancedMesh; private stars!: THREE.InstancedMesh; private boxBase = new THREE.Matrix4(); private starBase = new THREE.Matrix4(); private butter!: THREE.InstancedMesh; private berry!: THREE.InstancedMesh;
   private shields: THREE.Mesh[] = []; private magnets: THREE.Group[] = []; private rings: { mesh: THREE.Mesh; t: number }[] = []; private boxScale = new Float32Array(T.BOXES.length).fill(1); private starScale = new Float32Array(T.STARS.length).fill(1);
   private now = 0; private emitAcc = 0; private ro: ResizeObserver | null = null; scale = 1; frame = { ms: new Float32Array(600), n: 0 }; info = { calls: 0, tris: 0 }; private slow = 0; private fast = 0; adaptive = true; debug: THREE.LineSegments | null = null; orbit: { yaw: number; focus: number } | null = null; onLost: ((why: string) => void) | null = null;
@@ -41,32 +45,31 @@ export class Stage {
     if (b.isWebGPUBackend) { const a = b.device?.adapterInfo; this.adapter = [a?.vendor, a?.architecture, a?.description].filter(Boolean).join(' '); void b.device?.lost?.then((e) => this.onLost?.(e.message)); }
     else { const gl = b.gl, x = gl?.getExtension('WEBGL_debug_renderer_info'); this.adapter = String(gl?.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? ''); }
     if (this.backend === 'WebGL2' && this.tier === 'high') this.tier = 'medium';
-    r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 0.92; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
-    const env = new RoomEnvironment(), pm = new THREE.PMREMGenerator(r); this.scene.environment = pm.fromScene(env, 0.04).texture; this.scene.environmentIntensity = 0.36; env.dispose(); pm.dispose();
-    this.scene.background = new THREE.Color(0xf4dfc0); this.scene.fog = new THREE.FogExp2(0xf6e3c6, 0.00125);
-    // Soft warm bounce from the table and floor below, cream walls above.
-    this.scene.add(new THREE.HemisphereLight(0xfff4e2, 0xd9a06c, 0.72));
-    const sun = this.sun, k = this.opt; sun.castShadow = true; sun.shadow.mapSize.set(k.shadow, k.shadow); Object.assign(sun.shadow.camera, { left: -k.box, right: k.box, top: k.box, bottom: -k.box, near: 10, far: 330 }); sun.shadow.camera.layers.enable(0); sun.shadow.camera.layers.enable(1); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; sun.shadow.radius = 3; sun.shadow.intensity = 0.86; this.scene.add(sun, sun.target);
-    if (k.lamps) for (const x of [-231, -105, 21]) { const l = new THREE.PointLight(0xffbe73, 1500, 210, 2); l.position.set(x, 43, 0); this.scene.add(l); }
+    r.toneMapping = THREE.AgXToneMapping; r.toneMappingExposure = 1.7; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+    const env = new RoomEnvironment(), pm = new THREE.PMREMGenerator(r); roomEnv.set(pm.fromScene(env, 0.04).texture); env.dispose();
+    this.scene.background = new THREE.Color(0xd9cbb4); await Promise.all([loadScans(), loadRoomLight()]);
+    const sun = this.sun, k = this.opt; sun.color.setRGB(...(ROOM.sun.color.map((v) => v / 3.9) as [number, number, number])); sun.intensity = 3.3; sun.castShadow = true; sun.shadow.mapSize.set(k.shadow, k.shadow); Object.assign(sun.shadow.camera, { left: -k.box, right: k.box, top: k.box, bottom: -k.box, near: 10, far: 330 }); sun.shadow.camera.layers.enable(0); sun.shadow.camera.layers.enable(1); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; sun.shadow.radius = 4.5; this.scene.add(sun, sun.target);
     this.buildItems(); this.resize(); this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(this.canvas.parentElement ?? this.canvas); this.buildPipeline();
   }
   private buildPipeline() {
-    if (!this.opt.bloom) { this.pipeline = null; return; }
-    const p = pass(this.scene, this.camera), c = p.getTextureNode('output'), glow = bloom(vec4(c.rgb.clamp(0, 2.4), 1), 0.15, 0.4, 1.35); // capped: one stray hot pixel must not bloom into a flash
+    this.photo?.dispose(); this.photo = null; if (!this.opt.bloom) { this.pipeline = new THREE.RenderPipeline(this.renderer); this.pipeline.outputColorTransform = false; this.pipeline.outputNode = develop(pass(this.scene, this.camera).getTextureNode('output'), this.look.exposure); return; }
+    if (this.opt.photo && this.backend === 'WebGPU') { this.photo = photoPipeline(this.renderer, this.scene, this.camera, this.sun, this.look); this.pipeline = this.photo.pipeline; return; }
+    const p = pass(this.scene, this.camera), c = p.getTextureNode('output'), glow = bloom(vec4(c.rgb.clamp(0, 6), 1), 0.14, 0.5, 1.1); // capped: one stray hot pixel must not bloom into a flash
     // Radial blur towards the horizon, only at the edges, so the kart and the road ahead stay sharp.
     const out = screenUV.sub(vec2(0.5, 0.46)), amount = smoothstep(0.2, 0.75, out.length()).mul(this.rush), taps = 7; let sum = vec4(0); for (let i = 0; i < taps; i++) sum = sum.add(c.sample(screenUV.sub(out.mul(amount).mul(i / taps)))) as typeof sum;
-    this.pipeline = new THREE.RenderPipeline(this.renderer); this.pipeline.outputNode = sum.div(taps).add(glow);
+    this.pipeline = new THREE.RenderPipeline(this.renderer); this.pipeline.outputColorTransform = false; this.pipeline.outputNode = develop(sum.div(taps).add(glow), this.look.exposure);
   }
+  /** Photographs the finished room from the middle of the track, so every glossy surface reflects the real kitchen. */
+  private captureRoom() { const pm = new THREE.PMREMGenerator(this.renderer), bg = this.scene.background, hide = [this.flames.group, this.glow.mesh, this.dust.mesh, this.skids.mesh, this.blobs.mesh, this.lines.mesh]; for (const m of hide) m.visible = false; roomEnv.set(pm.fromScene(this.scene, 0, 0.5, 700, { size: 256, position: EYE } as never).texture); this.scene.background = bg; for (const m of hide) m.visible = true; }
   async loadWorld(onBytes?: (n: number) => void) {
     const { root, pickups } = await loadKitchen(this.tier === 'low', onBytes); this.scene.add(root); root.matrixAutoUpdate = false; this.scene.add(roadMarks(), boostPads(), jumpRamps(), addedGuards());
     const make = (m: THREE.Mesh, n: number, base: THREE.Matrix4) => { m.updateMatrix(); base.copy(m.matrix); const i = new THREE.InstancedMesh(m.geometry, m.material, n); i.castShadow = true; i.instanceMatrix.setUsage(THREE.DynamicDrawUsage); i.frustumCulled = false; this.scene.add(i); return i; };
-    const paint = (root.getObjectByProperty('isMesh', true) as THREE.Mesh); void paint;
-    const mat = new THREE.MeshStandardNodeMaterial(), P = attribute<'vec4'>('_paint', 'vec4'), R = attribute<'vec4'>('_rm', 'vec4'); mat.colorNode = P.rgb; mat.roughnessNode = R.x.mul(0.8); mat.metalnessNode = R.y; mat.emissiveNode = P.rgb.mul(0.42);
-    pickups.Frost!.material = mat; pickups.Star!.material = mat; this.boxes = make(pickups.Frost!, T.BOXES.length, this.boxBase); this.stars = make(pickups.Star!, T.STARS.length, this.starBase); this.placePickups(0);
+    const ice = inRoom(new THREE.MeshPhysicalNodeMaterial()), gold = inRoom(new THREE.MeshStandardNodeMaterial()), P = attribute<'vec4'>('_paint', 'vec4'); ice.colorNode = P.rgb.mul(0.7); ice.roughness = 0.16; ice.clearcoat = 1; ice.clearcoatRoughness = 0.05; ice.emissiveNode = P.rgb.mul(0.3); gold.color.setRGB(1, 0.62, 0.16); gold.metalness = 1; gold.roughness = 0.22; gold.emissive.setRGB(0.16, 0.08, 0.01);
+    pickups.Frost!.material = ice; pickups.Star!.material = gold; this.captureRoom(); this.boxes = make(pickups.Frost!, T.BOXES.length, this.boxBase); this.stars = make(pickups.Star!, T.STARS.length, this.starBase); this.placePickups(0);
   }
   private buildItems() {
     const o = this.opt; this.flames = new Flames(16, o.heat && this.backend === 'WebGPU'); this.glow = new Particles(Math.round(700 * o.particles), true); this.dust = new Particles(Math.round(420 * o.particles), false);
-    const std = (c: number, rough = 0.35, em = 0) => { const m = new THREE.MeshStandardNodeMaterial(); m.color.set(c); m.roughness = rough; if (em) { m.emissive.set(c); m.emissiveIntensity = em; } return m; };
+    const std = (c: number, rough = 0.35, em = 0) => solidSurface({ color: c, rough, glow: em * 0.5 });
     // Butter: a square pat on a melted puddle.
     const pat = new THREE.BoxGeometry(1.5, 0.55, 1.5, 1, 1, 1).translate(0, 0.38, 0), pool = new THREE.CylinderGeometry(2.1, 2.2, 0.1, 28).translate(0, 0.06, 0);
     const merged = new THREE.BufferGeometry(); const parts = [pat.toNonIndexed(), pool.toNonIndexed()]; for (const n of ['position', 'normal', 'uv'] as const) { const size = n === 'uv' ? 2 : 3; const a = new Float32Array(parts.reduce((x, g) => x + g.attributes[n]!.array.length, 0)); let i = 0; for (const g of parts) { a.set(g.attributes[n]!.array, i); i += g.attributes[n]!.array.length; } merged.setAttribute(n, new THREE.BufferAttribute(a, size)); }
@@ -91,7 +94,9 @@ export class Stage {
   async prewarm() {
     this.flames.begin(); this.flames.add(v.set(0, 2, 10), d.set(0, 0, 1), 0.1, 0.1, 1, 1, 1, 0); this.flames.end(); this.glow.spawn(0, 2, 10, 0, 1, 0, 0.2, 0.1, [1, 1, 1]); this.dust.spawn(0, 2, 10, 0, 1, 0, 0.2, 0.1, [1, 1, 1]); this.glow.update(0.001); this.dust.update(0.001);
     const show: THREE.Object3D[] = [this.lines.mesh, ...this.shields.slice(0, 1), ...this.magnets.slice(0, 1), ...this.rings.map((r) => r.mesh)]; for (const m of show) m.visible = true; for (const k of this.karts) k.showAll(true); this.butter.count = this.berry.count = 1;
-    await this.renderer.compileAsync(this.scene, this.camera); this.render(); for (const k of this.karts) k.showAll(false); for (const m of show) m.visible = false; this.butter.count = this.berry.count = 0;
+    if (this.photo) await this.photo.compile(); else await this.renderer.compileAsync(this.scene, this.camera);
+    // The passes only run inside the renderer's own loop, so draw a few real frames behind the loading screen and wait for the graphics card.
+    await new Promise<void>((done) => { let n = 0; void this.renderer.setAnimationLoop(() => { this.aimSun(); this.render(); if (++n === 4) { void this.renderer.setAnimationLoop(null); done(); } }); }); await (this.renderer.backend as unknown as { device?: GPUDevice }).device?.queue.onSubmittedWorkDone(); for (const k of this.karts) k.showAll(false); for (const m of show) m.visible = false; this.butter.count = this.berry.count = 0;
   }
   resize() {
     const p = this.canvas.parentElement, w = Math.max(1, p?.clientWidth ?? innerWidth), h = Math.max(1, p?.clientHeight ?? innerHeight);
@@ -120,12 +125,12 @@ export class Stage {
     else if (e.type === 'whisk') { const r = this.rings.reduce((a, b) => (a.t > b.t ? a : b)); r.t = 0; r.mesh.position.set(e.x, e.y + 0.5, e.z); T.normalAt(this.session!.sim.states[e.kart]!.s, d as never); r.mesh.quaternion.setFromUnitVectors(UP, d); }
   }
   update(dt: number, events: SimEvent[]) {
-    this.now += dt; time.value = this.now; const s = this.session;
+    this.now += dt; time.value = this.now; pixel.value = (2 * Math.tan((this.camera.fov * Math.PI) / 360)) / Math.max(1, this.canvas.height); const s = this.session;
     if (s) {
       for (const e of events) this.event(e);
       const sim = s.sim, n = this.opt.particles; this.emitAcc += dt * 60; const emit = this.emitAcc >= 1; if (emit) this.emitAcc %= 1; this.flames.begin();
       this.karts.forEach((k, i) => {
-        const st = sim.states[i]!, vw = sim.views[i]!, p = s.pose(i, this.poses[i]!); k.root.position.set(p.x, p.y, p.z); k.root.quaternion.set(p.qx, p.qy, p.qz, p.qw); const dist = this.camera.position.distanceTo(k.root.position); k.update(st, vw, dt, i === s.me || this.orbit ? 0 : dist, this.opt.detail); if (i !== s.me && !this.orbit && !this.chase.back && dist < 11) { const f = this.camera.getWorldDirection(d), me = this.poses[s.me]!, ax = k.root.position, c = this.camera.position, near = (ax.x - c.x) * f.x + (ax.y - c.y) * f.y + (ax.z - c.z) * f.z, mine = (me.x - c.x) * f.x + (me.y - c.y) * f.y + (me.z - c.z) * f.z; if (near < mine * 0.68) k.root.visible = false; } // a rival between lens and player would hide the road
+        const st = sim.states[i]!, vw = sim.views[i]!, p = s.pose(i, this.poses[i]!); k.root.position.set(p.x, p.y, p.z); k.root.quaternion.set(p.qx, p.qy, p.qz, p.qw); const dist = this.camera.position.distanceTo(k.root.position); k.update(st, vw, dt, i === s.me || this.orbit ? 0 : dist, this.opt.detail); k.coat(dist, vw, dt); if (i !== s.me && !this.orbit && !this.chase.back && dist < 11) { const f = this.camera.getWorldDirection(d), me = this.poses[s.me]!, ax = k.root.position, c = this.camera.position, near = (ax.x - c.x) * f.x + (ax.y - c.y) * f.y + (ax.z - c.z) * f.z, mine = (me.x - c.x) * f.x + (me.y - c.y) * f.y + (me.z - c.z) * f.z; if (near < mine * 0.68) k.root.visible = false; } // a rival between lens and player would hide the road
         if (!sim.active[i]) { k.root.visible = false; this.blobs.set(i, v, q, 9, false); return; }
         const deck = { s: 0, lat: 0, y: 0 }; T.project(p.x, p.z, st.s, deck); const rp = T.rampAt(deck.s, deck.lat); if (rp) deck.y += T.rampHeight(rp, deck.s) + 0.05; const over = Math.abs(deck.lat) < T.HALF_WIDTH && p.y > deck.y - 0.5; T.normalAt(deck.s, d as never); q2.setFromUnitVectors(UP, d).multiply(q.setFromAxisAngle(UP, Math.atan2(2 * (p.qx * p.qz + p.qw * p.qy), 1 - 2 * (p.qx ** 2 + p.qy ** 2)))); this.blobs.set(i, v.set(p.x, deck.y + 0.03, p.z), q2, Math.max(0, p.y - deck.y), over && k.root.visible);
         const boosting = st.boostT > 0 || st.jetT > 0, base = Math.max(0.12, vw.throttle * 0.55 + Math.min(0.2, vw.speed * 0.006)), power = st.fallT > 0 || st.hitT > 0 ? 0 : boosting ? 1 : base;
@@ -153,13 +158,13 @@ export class Stage {
     } else { const a = this.now * 0.035; this.camera.position.set(-100 + Math.sin(a) * 88, 21, 6 + Math.cos(a) * 78); this.camera.lookAt(-100, 4, 4); }
     for (const r of this.rings) { r.t += dt; r.mesh.visible = r.t < 0.45; if (r.mesh.visible) { const f = r.t / 0.45; r.mesh.scale.setScalar(1 + RULES.whiskRadius * (1 - (1 - f) ** 2)); (r.mesh.userData.u as { value: number }).value = 1 - f; } }
     const mine = s && !this.orbit ? s.sim.views[s.me]!.speed : 0, want = this.chase.reduced || this.chase.back || !mine ? 0 : Math.max(0, Math.min(1, (mine - 24) / 14)) * 0.3 + this.chase.boost * 0.7;
-    this.rushNow += (want - this.rushNow) * (1 - Math.exp(-(want > this.rushNow ? 12 : 4) * dt)); this.rush.value = this.rushNow * 0.17; this.lines.update(this.camera, mine, this.rushNow, dt);
+    this.rushNow += (want - this.rushNow) * (1 - Math.exp(-(want > this.rushNow ? 12 : 4) * dt)); this.rush.value = this.rushNow * 0.17; this.look.shutter.value = this.chase.reduced ? 0 : 0.55 + this.rushNow * 0.5; this.lines.update(this.camera, mine, this.rushNow, dt);
     if (this.boxes) this.placePickups(dt); this.glow.update(dt); this.dust.update(dt); this.aimSun();
   }
   /** One tight shadow box ahead of the camera, snapped to texels so edges do not crawl. */
   private aimSun() {
     const b = this.opt.box, f = this.camera.getWorldDirection(d), h = Math.hypot(f.x, f.z) || 1, cx = this.camera.position.x + (f.x / h) * b * 0.72, cz = this.camera.position.z + (f.z / h) * b * 0.72, texel = (b * 2) / this.opt.shadow * 4;
-    this.sun.target.position.set(Math.round(cx / texel) * texel, 0, Math.round(cz / texel) * texel); this.sun.position.copy(this.sun.target.position).add(v.set(62, 150, -96)); this.sun.target.updateMatrixWorld();
+    this.sun.target.position.set(Math.round(cx / texel) * texel, 0, Math.round(cz / texel) * texel); this.sun.position.copy(this.sun.target.position).addScaledVector(SUN, 190); this.sun.target.updateMatrixWorld();
   }
   render() { if (this.pipeline) this.pipeline.render(); else this.renderer.render(this.scene, this.camera); const i = this.renderer.info.render; this.info.calls = i.drawCalls; this.info.tris = i.triangles; }
   /** Rolling frame statistics and resolution scaling. Physics never reads any of this. */

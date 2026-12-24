@@ -1,7 +1,8 @@
 import * as THREE from 'three/webgpu';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { mapleMaterial, paintMaterial, plasterMaterial } from './materials';
+import { classify, kartSurface, kitchenSurface, roadSurface, tableSurface, tagRoad } from './surface';
+import { inRoom, t } from './light';
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 /** Streams a file with byte progress. The browser's HTTP cache keeps it locally and revalidates by ETag, so updated art is never stale. */
@@ -29,12 +30,18 @@ export const SOCKETS: Record<KartName, { p: [number, number, number]; up: number
   Kuma: [{ p: [-0.8, 2.06, -1.27], up: 0.8, r: 0.13 }, { p: [0.8, 2.06, -1.27], up: 0.8, r: 0.13 }]
 };
 const parse = async (b: ArrayBuffer) => (await loader.parseAsync(b, '')).scene;
-const kartPaint = new Map<boolean, THREE.Material>();
+let kartPaint: THREE.Material | undefined;
+/** Undoes the file's quantisation, so patterns and fur have the same scale on every part. */
+function unpack(o: THREE.Mesh) {
+  const g = o.geometry, v = new THREE.Vector3(); o.updateMatrix(); const nm = new THREE.Matrix3().getNormalMatrix(o.matrix);
+  for (const [k, move] of [['position', () => v.applyMatrix4(o.matrix)], ['normal', () => v.applyMatrix3(nm).normalize()]] as const) { const a = g.getAttribute(k), f = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); move(); v.toArray(f, i * 3); } g.setAttribute(k, new THREE.BufferAttribute(f, 3)); }
+  g.computeBoundingSphere(); g.computeBoundingBox(); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.setScalar(1); o.updateMatrix();
+}
 const kartCache = new Map<string, Promise<THREE.Group>>();
 export function loadKart(name: KartName, rich: boolean, onBytes?: (n: number) => void) {
   let p = kartCache.get(name);
   if (!p) {
-    p = fetchAsset(`/models/${name}.glb`, onBytes).then(parse).then((g) => { if (!kartPaint.has(rich)) kartPaint.set(rich, paintMaterial({ clearcoat: rich, env: 1.15 })); g.traverse((o) => { if (o instanceof THREE.Mesh) { o.material = kartPaint.get(rich)!; o.castShadow = o.name.includes('lod1'); o.receiveShadow = !o.name.includes('lod1'); } }); return g; });
+    p = fetchAsset(`/models/${name}.glb`, onBytes).then(parse).then((g) => { kartPaint ??= kartSurface(); void rich; g.traverse((o) => { if (o instanceof THREE.Mesh) { unpack(o); o.material = kartPaint!; o.castShadow = o.name.includes('lod1'); o.receiveShadow = !o.name.includes('lod1'); } }); return g; });
     kartCache.set(name, p);
   }
   return p;
@@ -42,15 +49,16 @@ export function loadKart(name: KartName, rich: boolean, onBytes?: (n: number) =>
 export async function loadKitchen(low: boolean, onBytes?: (n: number) => void) {
   const [root, ao] = await Promise.all([fetchAsset(low ? '/models/kitchen-low.glb' : '/models/kitchen.glb', onBytes).then(parse), new THREE.TextureLoader().loadAsync('/models/table-ao.png')]);
   ao.colorSpace = THREE.NoColorSpace;
-  const paint = paintMaterial({ calm: true }), room = paintMaterial({ env: 0.8, calm: true }); const pickups: Record<string, THREE.Mesh> = {}; let maple: THREE.Material | undefined, table: THREE.Material | undefined;
+  const props = kitchenSurface(false), room = kitchenSurface(true), cloth = kitchenSurface(false, true), road = roadSurface(), table = tableSurface(ao), pickups: Record<string, THREE.Mesh> = {};
   root.updateMatrixWorld(true);
   root.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
     const [id, kind] = o.name.replace(/_mesh$/, '').split('|') as [string, string];
     if (id === 'Frost' || id === 'Star') { pickups[id] = o; return; }
     const isRoom = /^(1[3-7]|21)/.test(id), map = (o.material as THREE.MeshStandardMaterial).map;
-    if (map) o.material = kind.startsWith('Maple') ? (id === '02' ? (maple ??= mapleMaterial(map)) : (table ??= mapleMaterial(map, ao))) : plasterMaterial(map);
-    else o.material = isRoom ? room : paint;
+    if (map && id === '02') { tagRoad(o); o.material = road; } else if (map && id === '01') o.material = table;
+    else if (map) { const m = inRoom(new THREE.MeshStandardNodeMaterial()); map.wrapS = map.wrapT = THREE.RepeatWrapping; const c = t.texture(map).rgb, l = t.dot(c, t.vec3(0.2126, 0.7152, 0.0722)); m.colorNode = t.vec3(0.84, 0.83, 0.81).mul(t.smoothstep(0, 0.5, l).mul(0.12).add(0.88)); m.roughness = 0.94; o.material = m; }
+    else { classify(o.geometry, isRoom); o.material = isRoom ? room : id === '08c' ? cloth : props; }
     o.receiveShadow = true; o.castShadow = !isRoom && id !== '01'; o.matrixAutoUpdate = false;
   });
   for (const m of Object.values(pickups)) m.removeFromParent();

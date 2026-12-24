@@ -1,6 +1,8 @@
 import * as THREE from 'three/webgpu';
 import { attribute, cameraProjectionMatrix, cameraViewMatrix, float, fract, fwidth, uniform, instanceIndex, mix, mx_noise_float, positionGeometry, positionLocal, sin, smoothstep, uv, vec2, vec3, vec4, screenUV, viewportSharedTexture, positionView, normalView, abs, pow } from 'three/tsl';
 import { time } from './materials';
+import { inRoom } from './light';
+import { solidSurface } from './surface';
 import * as T from '../sim/track';
 
 const inst = (g: THREE.InstancedBufferGeometry, name: string, n: number, size: number) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(n * size), size); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(name, a); return a; };
@@ -119,27 +121,29 @@ function ribbon(parts: { s: number; len: number; lat: number; half: number; step
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(tex, 2)); g.setIndex(idx); return g;
 }
-const decal = () => { const m = new THREE.MeshBasicNodeMaterial(); m.transparent = true; m.depthWrite = false; m.side = THREE.DoubleSide; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; return m; };
+const decal = () => { const m = inRoom(new THREE.MeshStandardNodeMaterial()); m.roughness = 0.4; m.transparent = true; m.depthWrite = false; m.side = THREE.DoubleSide; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; return m; };
 /** Lane dashes and board joints. The grain runs along the road, so without these nothing on it shows speed. */
 export function roadMarks() {
   const g = new THREE.Group(), dash = [], joint = [], boards = 6, w = (T.HALF_WIDTH * 2 - 3) / boards;
   for (let s = 0; s < T.N; s += 15) for (const lat of [-4, 4]) dash.push({ s, len: 6, lat, half: 0.14, steps: 3, lift: 0.04 });
   for (let s = 0; s < T.N; s += 12) for (let b = 0; b < boards; b++) if ((s / 12 + b * 2) % 3 === 0) joint.push({ s: s + (b % 2) * 5, len: 0.26, lat: (b + 0.5) * w - (T.HALF_WIDTH - 1.5), half: w / 2, steps: 1, lift: 0.035 });
-  const a = decal(); a.colorNode = vec3(1, 0.86, 0.62); a.opacityNode = float(0.62); const b = decal(); b.colorNode = vec3(0.07, 0.025, 0.015); b.opacityNode = float(0.6);
-  for (const [parts, m] of [[joint, b], [dash, a]] as const) { const mesh = new THREE.Mesh(ribbon(parts), m); mesh.renderOrder = 0; g.add(mesh); } return g;
+  const a = decal(), worn = mx_noise_float(positionLocal.mul(1.7)).mul(0.5).add(0.5); a.colorNode = vec3(0.78, 0.72, 0.6); a.opacityNode = smoothstep(0.2, 0.5, worn).mul(0.8); void joint;
+  for (const [parts, m] of [[dash, a]] as const) { const mesh = new THREE.Mesh(ribbon(parts), m); mesh.renderOrder = 0; g.add(mesh); } return g;
 }
 /** Chevron panels that run in the driving direction. Far away the pattern settles to its average colour instead of shimmering. */
 function chevrons(rows: number) {
   const m = decal(), x = abs(uv().x.sub(0.5)).mul(2), y = uv().y, phase = y.mul(rows).add(x.mul(1.1)), f = fract(phase.sub(time.mul(1.3))), far = smoothstep(0.12, 0.4, fwidth(phase));
   const chevron = mix(smoothstep(0.36, 0.44, f).mul(smoothstep(1, 0.93, f)), float(0.55), far).mul(smoothstep(0.86, 0.8, x)), edge = smoothstep(0.88, 0.92, x).add(smoothstep(0.035, 0.02, y)).add(smoothstep(0.965, 0.98, y)).min(1);
-  const hot = mix(vec3(1, 0.13, 0), vec3(1.05, 0.62, 0), mix(smoothstep(0.35, 1, f), float(0.5), far)); m.colorNode = mix(mix(vec3(0.05, 0.02, 0.2), hot, chevron), vec3(0.02, 0.62, 1.05), edge); return m;
+  const hot = mix(vec3(1, 0.13, 0), vec3(1.05, 0.62, 0), mix(smoothstep(0.35, 1, f), float(0.5), far)); // Rows of small lights under a dark glossy cover; from a distance they merge into solid strips.
+  const lamps = vec2(uv().x.mul(46), y.mul(rows * 26)), dot = smoothstep(0.52, 0.2, fract(lamps).sub(0.5).length()).mul(1.5).add(0.12), lit = mix(dot, float(0.62), smoothstep(0.15, 0.5, fwidth(lamps.y).max(fwidth(lamps.x))));
+  m.emissiveNode = hot.mul(chevron).mul(2.6).add(vec3(0.02, 0.5, 1).mul(edge).mul(1.8)).mul(lit); m.colorNode = vec3(0.014, 0.014, 0.018); m.roughness = 0.2; return m;
 }
 export function boostPads() {
   const mesh = new THREE.Mesh(ribbon(T.PADS.map((p) => ({ s: p.s, len: T.PAD_LENGTH, lat: p.lat, half: T.PAD_HALF, steps: 10, lift: 0.05 }))), chevrons(3)); mesh.renderOrder = 1; return mesh;
 }
 const solidMesh = (pos: number[], col: number[]) => {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
-  const m = new THREE.MeshStandardNodeMaterial(); m.vertexColors = true; m.roughness = 0.62; m.side = THREE.DoubleSide; const mesh = new THREE.Mesh(g, m); mesh.castShadow = mesh.receiveShadow = true; return mesh;
+  const mesh = new THREE.Mesh(g, solidSurface({ vertex: true })); mesh.castShadow = mesh.receiveShadow = true; return mesh;
 };
 type P3 = [number, number, number];
 const quad = (pos: number[], col: number[], c: THREE.Color, a: P3, b: P3, d: P3, e: P3) => { pos.push(...a, ...b, ...d, ...a, ...d, ...e); for (let i = 0; i < 6; i++) col.push(c.r, c.g, c.b); };
@@ -157,7 +161,7 @@ export function jumpRamps() {
 }
 /** Guards for the edges the original art leaves open, from the same cross-sections (Wide/breakfast.py). */
 export function addedGuards() {
-  const pos: number[] = [], col: number[] = [], C = (h: number) => new THREE.Color(h);
+  const g = new THREE.Group(); let pos: number[] = [], col: number[] = []; const C = (h: number) => new THREE.Color(h);
   const beams: [THREE.Color, [number, number][]][] = [
     [C(0x127c82), [[0.06, 0.26], [0, 0.34], [0, 1.13], [0.07, 1.2], [0.42, 1.2], [0.42, 0.26]]], [C(0xfff2d8), [[0.035, 1.14], [0, 1.26], [0.07, 1.33], [0.4, 1.33], [0.47, 1.25], [0.42, 1.14]]], [C(0xffa91a), [[-0.022, 0.38], [-0.022, 0.51], [0.44, 0.51], [0.44, 0.38]]]
   ];
@@ -167,10 +171,10 @@ export function addedGuards() {
     for (const s1 of [a, b]) quad(pos, col, c, onRoad(s1, l0, y0), onRoad(s1, l1, y0), onRoad(s1, l1, y1), onRoad(s1, l0, y1));
   };
   for (const r of T.ADDED_RAILS) {
-    for (let s = r.start; s < r.end; s += 2) { const e = Math.min(r.end, s + 2); for (const [c, ring] of beams) ring.forEach(([x, y], i) => { const [x2, y2] = ring[(i + 1) % ring.length]!, a = r.side * (T.RAIL_FACE + x), b = r.side * (T.RAIL_FACE + x2); quad(pos, col, c, onRoad(s, a, y), onRoad(s, b, y2), onRoad(e, b, y2), onRoad(e, a, y)); }); }
+    for (let s = r.start; s < r.end; s += 4) { const e = Math.min(r.end, s + 4); if (pos.length > 60000) { g.add(solidMesh(pos, col)); pos = []; col = []; } for (const [c, ring] of beams) ring.forEach(([x, y], i) => { const [x2, y2] = ring[(i + 1) % ring.length]!, a = r.side * (T.RAIL_FACE + x), b = r.side * (T.RAIL_FACE + x2); quad(pos, col, c, onRoad(s, a, y), onRoad(s, b, y2), onRoad(e, b, y2), onRoad(e, a, y)); }); }
     for (let s = r.start + 4; s < r.end - 1; s += 8) { box(s, r.side, 12.81, 0.69, 0.4, 0.32, 1.44, C(0xfff2d8)); box(s, r.side, 12.46, 0.87, 0.065, 0.58, 0.21, C(0xffbe05)); }
   }
-  return solidMesh(pos, col);
+  g.add(solidMesh(pos, col)); return g; // in lengths, so the ones out of view are skipped
 }
 /** Air streaks around the lens. They live in camera space and converge on the horizon. */
 export class SpeedLines {
