@@ -8,7 +8,7 @@ export const defaultTuning = {
   // Tyres
   lateralGrip: 105, lateralResponse: 13, slickGrip: 0.16, bumpGrip: 0.35,
   // Drift
-  hop: 5.2, driftMinSpeed: 12, driftTurnMin: 0.48, driftTurnMax: 1.95, driftSlip: 0.42, driftSlipRange: 0.2, driftGrip: 76, driftDrag: 1.4,
+  hop: 5.2, driftMinSpeed: 12, driftTurnMin: 0.35, driftTurnMax: 1.7, /** How fast the stick takes effect while drifting, per second. */ driftSteer: 6, driftSlip: 0.42, driftSlipRange: 0.09, /** How hard the nose is pulled to its drift angle. */ driftSwing: 4, driftGrip: 76, driftDrag: 1.4,
   driftTier1: 0.6, driftTier2: 1.35, driftTier3: 2.3,
   // Boost
   boostSpeed: 42, boostAccel: 110, boostT1: 0.6, boostT2: 1.05, boostT3: 1.6, jetTime: 1.6, startBoost: 0.9, padTime: 0.95, trickBoost: 0.9, airTurn: 0.9,
@@ -22,7 +22,7 @@ export const tuning: Tuning = { ...defaultTuning };
 export const presets: Record<string, Partial<Tuning>> = {
   Default: {},
   Relaxed: { topSpeed: 26, boostSpeed: 36, driftTier1: 0.5, driftTier2: 1.15, driftTier3: 2 },
-  Loose: { lateralGrip: 62, lateralResponse: 8, driftSlip: 0.52, driftTurnMax: 2.1 }
+  Loose: { lateralGrip: 62, lateralResponse: 8, driftSlip: 0.52, driftTurnMax: 1.8 }
 };
 export function applyPreset(name: string) { Object.assign(tuning, defaultTuning, presets[name] ?? {}); }
 

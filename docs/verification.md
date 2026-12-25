@@ -2,9 +2,28 @@
 
 24 December 2026. Apple M4, 16 GB, macOS (Darwin 24.6), Google Chrome, production build unless noted. Three.js 0.188.0, Rapier 0.21.0, PeerJS 1.5.5.
 
-## Kart ratings, pace and rivals update
+## Calmer drift steering update
 
 Latest changes. Where figures below differ, these apply.
+
+- **Drift.** The stick now takes effect gradually during a drift, the nose swings less with it, and the tightest drift turn is lower. Handling mostly sets how quickly the stick acts, so low-handling karts are the calmest. From `tests/drift.test.ts`, turn rate in rad/s:
+
+| Kart (handling) | Tightest drift, before | After | Change from a 0.1 s tap, before | After |
+| --- | --- | --- | --- | --- |
+| Nori (5) | 4.37 | 3.41 | 1.32 | 0.49 |
+| Poko (3) | 4.13 | 3.14 | 1.23 | 0.34 |
+| Bobo (2) | 4.01 | 3.00 | 1.18 | 0.27 |
+| Kuma (1) | 3.89 | 2.85 | 1.13 | 0.21 |
+
+- **Balance.** Average bot laps by kart: 18.0 to 19.5 s. Places on Normal over three races each: beginner 7, 8, 3; average 2, 2, 3; good 2, 1, 1.
+- The tighten and widen test now allows 0.65 s to widen, was 0.45 s, because the stick is slower on purpose. The required difference is unchanged.
+- 55 of 55 tests, type-check, build and a full solo race pass (WebGPU, p99 16.8 ms).
+- **Online.** Protocol version 7, so everyone in a room must reload. Two-player relay races at 60 ms round trip complete, but with position jumps in some runs. Old and new builds run side by side, four rounds: old 0, 4, 1 jumps and one run that timed out; new 1, 5, 0 and 102 in the round where the old run timed out. The logged jumps come with 0.35 s or more of unacknowledged input, so they follow stalls, not the drift change. Where the stalls come from, the test machine or the game, is not established.
+- **Pending:** a person's judgement of the new feel.
+
+## Kart ratings, pace and rivals update
+
+Where figures below differ, these apply.
 
 - **Pace.** Top speed 36 to 31, boost 50 to 42, turning rate at top speed down about 17%, slower steering build-up. A bot lap takes about 18 s, was 15 s.
 - **Ratings.** Speed, acceleration, weight, handling and traction, 1 to 5, 15 points per kart (`src/game/sim/karts.ts`). Weight is real mass in the physics. Average bot laps by kart: 17.7 to 18.6 s.

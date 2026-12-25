@@ -1,5 +1,5 @@
 import { KartState, type Berry, type Butter, type Input, type Phase, type StateKey } from '../sim/types';
-export const PROTOCOL = 6;
+export const PROTOCOL = 7;
 export const MSG = { input: 1, snapshot: 2 } as const;
 const PHASES: Phase[] = ['grid', 'countdown', 'race', 'done'];
 /** Timers are usually zero, so a bitmask says which ones follow (u16, 0.5 ms units). */

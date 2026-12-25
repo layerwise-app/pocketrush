@@ -84,7 +84,7 @@ describe('drift', () => {
   test('hop, tiers, tighten and widen, release boost', async () => {
     const path = async (steer: number) => {
       const sim = await make({ karts: 1, mode: 'practice' }); put(sim, 0, 1390, -10.5, 25); let turned = 0;
-      const ev = run(sim, 0.9, (t) => { Object.assign(sim.inputs[0]!, { throttle: 1, drift: t > 0.02, steer: t < 0.45 ? 1 : steer }); turned += Math.abs(sim.views[0]!.yawRate) / 120; }); return { turned, ev, sim };
+      const ev = run(sim, 1.1, (t) => { Object.assign(sim.inputs[0]!, { throttle: 1, drift: t > 0.02, steer: t < 0.45 ? 1 : steer }); turned += Math.abs(sim.views[0]!.yawRate) / 120; }); return { turned, ev, sim };
     };
     const tight = await path(1), wide = await path(-0.8); log('drift rotation tight', tight.turned.toFixed(2), 'wide', wide.turned.toFixed(2)); expect(tight.turned).toBeGreaterThan(wide.turned * 1.35);
     expect(tight.ev.filter((e) => e.type === 'hop').length).toBe(1); expect(tight.ev.some((e) => e.type === 'tier')).toBe(true);

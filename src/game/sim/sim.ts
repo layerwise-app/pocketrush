@@ -159,7 +159,7 @@ export class Sim {
     if (k.fallT > 0) { k.fallT -= DT; if (k.fallT <= 0) { this.respawn(i); return; } }
 
     const stunned = k.hitT > 0, throttle = stunned || k.fallT > 0 ? 0 : raw.throttle, brake = frozen ? 1 : raw.brake;
-    const steerIn = stunned ? 0 : raw.steer, rate = Math.abs(steerIn) < Math.abs(k.steer) || steerIn * k.steer < 0 ? t.steerFall : t.steerRise;
+    const steerIn = stunned ? 0 : raw.steer, rate = k.drift ? t.driftSteer * spec.stick : Math.abs(steerIn) < Math.abs(k.steer) || steerIn * k.steer < 0 ? t.steerFall : t.steerRise;
     k.steer += clamp(steerIn - k.steer, -rate * DT, rate * DT);
     view.throttle = frozen ? raw.throttle : throttle; view.brake = brake; view.steer = k.steer;
 
@@ -258,12 +258,12 @@ export class Sim {
       if (k.drift) {
         // Path curvature follows the stick; the body is held at a readable angle inside it.
         const lean = clamp(k.steer * k.drift, -1, 1), v = Math.max(planar, 1);
-        const turn = t.driftTurnMin + (t.driftTurnMax * spec.handling - t.driftTurnMin) * ((lean + 1) / 2) ** 1.15;
+        const turn = t.driftTurnMin + (t.driftTurnMax * spec.drift - t.driftTurnMin) * ((lean + 1) / 2) ** 1.15;
         const path = -k.drift * Math.min(turn, (t.driftGrip * Math.min(1.1, grip) * spec.handling) / v); // + yaw = left
         const c = Math.cos(path * DT), s = Math.sin(path * DT);
         const nf = vf * c - vl * s, nl = vf * s + vl * c; vf = nf - t.driftDrag * DT; vl = nl;
         const target = k.drift * (t.driftSlip + t.driftSlipRange * lean); // nose inside => velocity slides outward
-        yaw += (path - (target - slip) * 6 - yaw) * ease(t.yawResponse);
+        yaw += (path - (target - slip) * t.driftSwing - yaw) * ease(t.yawResponse);
       } else {
         const v = Math.abs(vf), turn = Math.min(v / t.minRadius, t.steerGrip / Math.max(v, 1)) * spec.handling * (1 + (brake > 0.2 && vf > 6 ? t.brakeTurnIn : 0));
         yaw += (-k.steer * turn * Math.sign(vf || 1) - yaw) * ease(t.yawResponse * spec.handling * (k.slickT > 0 || k.bumpT > 0 ? 0.35 : 1));

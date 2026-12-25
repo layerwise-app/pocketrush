@@ -50,7 +50,7 @@ export class Bot {
     const need = Math.abs(bend) * speed * speed;
     if (k.drift) {
       this.driftT += DT;
-      const x = clamp((omega * k.drift * 1.12 - t.driftTurnMin) / (t.driftTurnMax * spec.handling - t.driftTurnMin), 0, 1) ** (1 / 1.15);
+      const x = clamp((omega * k.drift * 1.12 - t.driftTurnMin) / (t.driftTurnMax * spec.drift - t.driftTurnMin), 0, 1) ** (1 / 1.15);
       out.steer = k.drift * (2 * x - 1);
       const excess = omega * k.drift < t.driftTurnMin * 0.75;
       this.calm = excess ? this.calm + DT : 0;
@@ -62,7 +62,8 @@ export class Bot {
       if (out.drift) out.steer = Math.sign(k.hopT > 0 ? out.steer || bend : bend) * Math.max(0.5, Math.abs(out.steer));
     }
     const ramp = T.rampAt(k.s, k.lat); if (!k.drift && this.skill > 0.5) { if (ramp) out.drift = k.s > ramp.s + ramp.len * 0.6; else if (!v.grounded && k.airT > 0.1) out.drift = false; }
-    const limit = Math.sqrt((k.drift ? t.driftGrip * spec.handling * 0.82 : grip * (0.98 + 0.25 * this.skill)) / Math.max(0.004, Math.abs(bend)));
+    let limit = Math.sqrt((k.drift ? t.driftGrip * spec.handling * 0.82 : grip * (0.98 + 0.25 * this.skill)) / Math.max(0.004, Math.abs(bend)));
+    if (k.drift) limit = Math.min(limit, (t.driftTurnMax * spec.drift * 0.92) / Math.max(0.004, Math.abs(bend)));
     out.brake = !k.drift && speed > limit * 1.15 ? 0.6 : 0; out.throttle = speed > limit * 1.05 ? 0.2 : speed > t.topSpeed * spec.speed * this.pace(sim) || this.slipT > 0 ? 0 : 1;
     if (Math.abs(err) > 1.3 && speed > 8) { out.throttle = 0.2; out.brake = 0.5; }
     if (sim.phase === 'race' && speed < 2.5) this.stuck += DT; else this.stuck = Math.max(0, this.stuck - DT * 2);
