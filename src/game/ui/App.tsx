@@ -12,17 +12,18 @@ import { ITEMS } from '../sim/types';
 import { Dev } from './Dev';
 import { clock, Hud, ordinal } from './Hud';
 import { ItemIcon } from './icons';
+import { Loading } from './Loading';
 
 const keyName = (k: string) => k.replace(/^Key|^Digit/, '').replace('ArrowLeft', '←').replace('ArrowRight', '→').replace('ArrowUp', '↑').replace('ArrowDown', '↓').replace('ShiftLeft', 'Left Shift').replace('Escape', 'Esc');
 export function App() {
   const [game, setGame] = useState<Game | null>(null); const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => { const g = new Game(); setGame(g); (window as unknown as { pocketRush: Game }).pocketRush = g; void g.boot(canvas.current!); return () => g.dispose(); }, []);
-  return <main className='pr-root'><canvas ref={canvas} className='pr-canvas' tabIndex={-1} aria-label='Race view' />{game && <Ui game={game} />}</main>;
+  return <main className='pr-root'><canvas ref={canvas} className='pr-canvas' tabIndex={-1} aria-label='Race view' />{game ? <Ui game={game} /> : <Loading />}</main>;
 }
 function Ui({ game }: { game: Game }) {
   const s = useSyncExternalStore(game.subscribe, game.get, game.get);
   return <>
-    {s.screen === 'loading' && <div className='pr-loading'><h1 className='pr-logo'>Pocket <span>Rush</span></h1><div className='pr-bar' role='progressbar' aria-label='Loading' aria-valuenow={Math.round(s.progress * 100)}><i style={{ transform: `scaleX(${Math.max(0.02, s.progress)})` }} /></div></div>}
+    {s.screen === 'loading' && <Loading progress={s.progress} />}
     {s.screen === 'error' && <div className='pr-loading'><h1 className='pr-logo'>Pocket <span>Rush</span></h1><p>{s.error}</p><button className='pr-btn primary' onClick={() => location.reload()}>Reload</button></div>}
     {s.screen === 'menu' && <Menu game={game} s={s} />}{s.screen === 'lobby' && s.room && <Lobby game={game} s={s} />}
     {(s.screen === 'race' || s.screen === 'results') && game.session && <Hud game={game} touch={s.touch && s.screen === 'race'} />}{s.screen === 'results' && <Results game={game} s={s} />}

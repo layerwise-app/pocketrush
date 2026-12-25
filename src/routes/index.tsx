@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState, type ComponentType } from 'react';
+import { Loading } from '~/game/ui/Loading';
 import { site, siteUrl } from '~/lib/site';
 import { seo } from '~/utils/seo';
 import '~/styles/game.css';
@@ -15,6 +16,6 @@ function Home() {
   // Three.js, Rapier and WebRTC only exist in the browser, so the game loads after hydration.
   const [App, setApp] = useState<ComponentType | null>(null);
   useEffect(() => { if (!import.meta.env.SSR) void import('~/game/ui/App').then((m) => setApp(() => m.App)); }, []);
-  return App ? <App /> : <main className='pr-root'><div className='pr-loading'><h1 className='pr-logo'>Pocket <span>Rush</span></h1><div className='pr-bar'><i style={{ transform: 'scaleX(0.02)' }} /></div></div></main>;
+  return App ? <App /> : <main className='pr-root'><Loading /></main>;
 }
 

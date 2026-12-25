@@ -11,8 +11,8 @@
 .pr-logo span { color: var(--tomato); display: block; }
 .pr-loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 24px; text-align: center; background: var(--cream); z-index: 5; }
 .pr-loading .pr-logo span { display: inline; }
-.pr-bar { width: min(320px, 70vw); height: 12px; border-radius: 6px; overflow: hidden; background: repeating-linear-gradient(90deg, #fff 0 20px, #f3dfc0 20px 40px); }
-.pr-bar i { display: block; height: 100%; transform-origin: left; transition: transform 0.25s ease-out; background: repeating-linear-gradient(90deg, var(--tomato) 0 20px, #fff 20px 40px); }
+.pr-bar { width: min(320px, 70vw); height: 12px; border-radius: 6px; overflow: hidden; background: #e6d3b2; }
+.pr-bar i { display: block; height: 100%; border-radius: inherit; transition: transform 0.25s ease-out; background: var(--tomato); }
 
 .pr-btn { appearance: none; border: 0; cursor: pointer; border-radius: 12px; min-height: 46px; padding: 9px 18px 11px; font: inherit; font-weight: 700; font-size: 1.05rem; line-height: 1.15; text-align: left; color: var(--ink); background: var(--paper); box-shadow: inset 0 -4px 0 #e6d3b2; transition: transform 0.09s ease-out, box-shadow 0.09s ease-out, background-color 0.12s; }
 .pr-btn small { display: block; font-weight: 500; font-size: 0.86rem; opacity: 0.82; margin-top: 2px; }
