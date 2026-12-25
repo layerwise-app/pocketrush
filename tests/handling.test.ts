@@ -53,7 +53,7 @@ describe('boost pads', () => {
     for (const p of T.PADS) {
       put(sim, 0, p.s - 12, p.lat, 36); sim.states[0]!.boostT = 0; let peak = 0, high = 0;
       const ev = run(sim, 0.75, () => { sim.inputs[0]!.throttle = 1; const k = sim.states[0]!, q = { s: 0, lat: 0, y: 0 }; T.project(k.x, k.z, k.s, q); peak = Math.max(peak, sim.views[0]!.speed); high = Math.max(high, k.y - q.y); });
-      expect(ev.filter((e) => e.type === 'pad').length, `pad ${p.s}`).toBe(1); expect(peak).toBeGreaterThan(45); peaks.push(`${p.s}:${peak.toFixed(0)}/${high.toFixed(2)}`);
+      expect(ev.filter((e) => e.type === 'pad').length, `pad ${p.s}`).toBe(1); expect(peak).toBeGreaterThan(tuning.boostSpeed * 0.9); peaks.push(`${p.s}:${peak.toFixed(0)}/${high.toFixed(2)}`);
     }
     log('pad peak speed / height', peaks.join(' '));
   });

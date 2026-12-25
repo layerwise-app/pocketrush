@@ -1,5 +1,6 @@
 import R from '@dimforge/rapier3d-compat';
-import { DT, FINISH_WINDOW, HZ, LAPS, tuning } from './tuning';
+import { specOf, type Spec } from './karts';
+import { DT, FINISH_WINDOW, HZ, LAP_LIMIT, LAPS, tuning } from './tuning';
 import * as T from './track';
 import { RULES, rollItem } from './items';
 import { copyState, ITEMS, itemId, KartState, KartView, neutral, type Berry, type Butter, type EventType, type Input, type Mode, type Phase, type SimEvent } from './types';
@@ -15,7 +16,7 @@ const proj: T.Projection = { s: 0, lat: 0, y: 0 };
 let ready: Promise<void> | undefined;
 export const loadPhysics = () => (ready ??= R.init());
 
-export type SimOptions = { karts: number; mode?: Mode; seed?: number; laps?: number; /** False on network guests. */ authority?: boolean; stars?: boolean };
+export type SimOptions = { karts: number; /** Kart names in grid order; anything unknown gets average ratings. */ models?: string[]; mode?: Mode; seed?: number; laps?: number; /** False on network guests. */ authority?: boolean; stars?: boolean };
 
 export class Sim {
   world: R.World;
@@ -25,6 +26,7 @@ export class Sim {
   /** False when a guest shows this kart as an interpolated proxy. */
   driven: boolean[] = [];
   active: boolean[] = [];
+  specs: Spec[] = [];
   bodies: R.RigidBody[] = [];
   colliders: R.Collider[] = [];
   berries: Berry[] = [];
@@ -49,7 +51,7 @@ export class Sim {
     const dc = this.world.createCollider(R.ColliderDesc.trimesh(deck.v, deck.idx, flags).setFriction(0.05).setFrictionCombineRule(R.CoefficientCombineRule.Min).setRestitution(0).setCollisionGroups(groups(SCENERY, KART | GHOST)));
     this.kinds.set(dc.handle, -2);
     this.buildRails(); this.buildRamps();
-    for (let i = 0; i < o.karts; i++) this.addKart(i);
+    for (let i = 0; i < o.karts; i++) this.addKart(i, specOf(o.models?.[i]));
     this.world.step(this.queue); // builds the query structures before the first wheel ray
     this.placeGrid();
   }
@@ -82,9 +84,10 @@ export class Sim {
       this.kinds.set(this.world.createCollider(R.ColliderDesc.trimesh(v, idx).setCollisionGroups(groups(RAMP, KART | GHOST))).handle, -2);
     }
   }
-  private addKart(i: number) {
+  private addKart(i: number, spec: Spec) {
+    const w = spec.mass; this.specs.push(spec);
     const body = this.world.createRigidBody(R.RigidBodyDesc.dynamic().setCanSleep(false).setCcdEnabled(true).setLinearDamping(0).setAngularDamping(0.4)
-      .setAdditionalMassProperties(1, { x: 0, y: COM, z: 0 }, { x: 0.95, y: 1.15, z: 0.8 }, { x: 0, y: 0, z: 0, w: 1 }));
+      .setAdditionalMassProperties(w, { x: 0, y: COM, z: 0 }, { x: 0.95 * w, y: 1.15 * w, z: 0.8 * w }, { x: 0, y: 0, z: 0, w: 1 }));
     const c = this.world.createCollider(R.ColliderDesc.roundCuboid(0.83, 0.2, 1.05, 0.3).setTranslation(0, 0.72, 0).setDensity(0).setFriction(0.05)
       .setFrictionCombineRule(R.CoefficientCombineRule.Min).setRestitution(tuning.kartRestitution).setRestitutionCombineRule(R.CoefficientCombineRule.Min)
       .setCollisionGroups(groups(KART, SCENERY | KART)).setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS).setContactForceEventThreshold(30), body);
@@ -146,8 +149,8 @@ export class Sim {
 
   /** Suspension, tyres, yaw and drift for one kart, applied to its rigid body before the solver runs. */
   private drive(i: number) {
-    const k = this.states[i]!, view = this.views[i]!, b = this.bodies[i]!, t = tuning, raw = this.inputs[i]!;
-    const frozen = this.phase !== 'race' && this.phase !== 'done', done = k.finish > 0 && this.mode === 'race';
+    const k = this.states[i]!, view = this.views[i]!, b = this.bodies[i]!, t = tuning, spec = this.specs[i]!, raw = this.inputs[i]!;
+    const frozen = this.phase !== 'race' && this.phase !== 'done', done = (k.finish > 0 || this.phase === 'done') && this.mode === 'race';
     for (const key of ['boostT', 'jetT', 'slickT', 'bumpT', 'hitT', 'immuneT', 'shieldT', 'magnetT', 'hopT', 'trickT'] as const) if (k[key] > 0) k[key] = Math.max(0, k[key] - DT);
     if (k.ghostT > 0) { k.ghostT = Math.max(0, k.ghostT - DT); }
     const solid = k.ghostT <= 0 && k.fallT <= 0;
@@ -186,7 +189,7 @@ export class Sim {
       const ax = x - cx, ay = y - cy, az = z - cz;
       const vn = (k.vx + k.wy * az - k.wz * ay) * nrm.x + (k.vy + k.wz * ax - k.wx * az) * nrm.y + (k.vz + k.wx * ay - k.wy * ax) * nrm.z;
       // Static sag sits exactly at restLength, so the wheels touch the wood at rest.
-      const f = clamp((t.gravity / 4) * nrm.y + spring * (comp - t.droop) - damp * vn, 0, t.gravity * 2.2) * DT;
+      const f = clamp((t.gravity / 4) * nrm.y + spring * (comp - t.droop) - damp * vn, 0, t.gravity * 2.2) * DT * spec.mass;
       v1.x = nrm.x * f; v1.y = nrm.y * f; v1.z = nrm.z * f; v0.x = x; v0.y = y; v0.z = z;
       b.applyImpulseAtPoint(v1, v0, true);
     }
@@ -232,16 +235,17 @@ export class Sim {
       }
     }
 
-    const grip = (k.slickT > 0 ? t.slickGrip : 1) * (k.bumpT > 0 ? t.bumpGrip : 1);
+    const grip = (k.slickT > 0 ? t.slickGrip : 1) * (k.bumpT > 0 ? t.bumpGrip : 1) * spec.grip;
     if (grounded) {
       // Longitudinal.
       const boosting = k.boostT > 0 || k.jetT > 0;
-      const top = (boosting ? t.boostSpeed : t.topSpeed) * (1 + Math.min(RULES.starCap, k.stars) * RULES.starSpeed);
+      const top = (boosting ? t.boostSpeed : t.topSpeed) * spec.speed * (1 + Math.min(RULES.starCap, k.stars) * RULES.starSpeed);
       let a = 0;
       if (boosting && !stunned) a = vf < top ? t.boostAccel * clamp((top - vf) / 6, 0.05, 1) : 0;
-      else if (throttle > 0 && vf < top) a = throttle * t.accel * clamp(1.08 - Math.max(0, vf / top) ** 1.7, 0.02, 1);
+      else if (throttle > 0 && vf < top) a = throttle * t.accel * spec.accel * clamp(1.08 - Math.max(0, vf / top) ** 1.7, 0.02, 1);
       if (throttle < 0.05 && !boosting) a -= Math.sign(vf) * Math.min(t.coast, Math.abs(vf) / DT);
       if (vf > top) a -= (vf - top) * t.overspeedDrag + 1.5;
+      if (!k.drift && !boosting && vf > 8) a -= t.scrub * spec.scrub * Math.abs(k.steer);
       if (brake > 0) {
         if (vf > 0.4) a -= brake * t.brake;
         else if (!frozen) a -= brake * t.accel * clamp(1 + vf / t.reverseSpeed, 0, 1);
@@ -254,15 +258,15 @@ export class Sim {
       if (k.drift) {
         // Path curvature follows the stick; the body is held at a readable angle inside it.
         const lean = clamp(k.steer * k.drift, -1, 1), v = Math.max(planar, 1);
-        const turn = t.driftTurnMin + (t.driftTurnMax - t.driftTurnMin) * ((lean + 1) / 2) ** 1.15;
-        const path = -k.drift * Math.min(turn, (t.driftGrip * grip) / v); // + yaw = left
+        const turn = t.driftTurnMin + (t.driftTurnMax * spec.handling - t.driftTurnMin) * ((lean + 1) / 2) ** 1.15;
+        const path = -k.drift * Math.min(turn, (t.driftGrip * Math.min(1.1, grip) * spec.handling) / v); // + yaw = left
         const c = Math.cos(path * DT), s = Math.sin(path * DT);
         const nf = vf * c - vl * s, nl = vf * s + vl * c; vf = nf - t.driftDrag * DT; vl = nl;
         const target = k.drift * (t.driftSlip + t.driftSlipRange * lean); // nose inside => velocity slides outward
         yaw += (path - (target - slip) * 6 - yaw) * ease(t.yawResponse);
       } else {
-        const v = Math.abs(vf), turn = Math.min(v / t.minRadius, t.steerGrip / Math.max(v, 1)) * (1 + (brake > 0.2 && vf > 6 ? t.brakeTurnIn : 0));
-        yaw += (-k.steer * turn * Math.sign(vf || 1) - yaw) * ease(t.yawResponse * (grip < 1 ? 0.35 : 1));
+        const v = Math.abs(vf), turn = Math.min(v / t.minRadius, t.steerGrip / Math.max(v, 1)) * spec.handling * (1 + (brake > 0.2 && vf > 6 ? t.brakeTurnIn : 0));
+        yaw += (-k.steer * turn * Math.sign(vf || 1) - yaw) * ease(t.yawResponse * spec.handling * (k.slickT > 0 || k.bumpT > 0 ? 0.35 : 1));
         const dv = -vl * ease(t.lateralResponse), max = t.lateralGrip * grip * DT; vl += clamp(dv, -max, max);
       }
     } else {
@@ -334,9 +338,9 @@ export class Sim {
       const kart = Math.max(a, b), other = Math.min(a, b);
       if (kart < 0) return;
       const k = this.states[kart]!, view = this.views[kart]!;
-      if (other === -1) { view.rail = 1; this.report('rail', kart, -1, f, 0.16); if (k.drift && f > 14) { k.drift = 0; k.charge = 0; k.tier = 0; } }
+      const m = this.specs[kart]!.mass; if (other === -1) { view.rail = 1; this.report('rail', kart, -1, f / m, 0.16); if (k.drift && f / m > 14) { k.drift = 0; k.charge = 0; k.tier = 0; } }
       else if (other >= 0) {
-        if (f > 1.2) { const hold = Math.min(0.28, 0.06 + f * 0.02); k.bumpT = Math.max(k.bumpT, hold); const o = this.states[other]!; o.bumpT = Math.max(o.bumpT, hold); }
+        if (f > 1.2) { const hold = (mass: number) => Math.min(0.28, 0.06 + (f / mass) * 0.02), o = this.states[other]!; k.bumpT = Math.max(k.bumpT, hold(m)); o.bumpT = Math.max(o.bumpT, hold(this.specs[other]!.mass)); }
         this.report('bump', kart, other, f, 0.22);
       }
     });
@@ -385,7 +389,7 @@ export class Sim {
         const x = o.x - k.x, z = o.z - k.z, r = Math.hypot(x, z);
         if (j === i || !this.active[j] || r > RULES.whiskRadius || Math.abs(o.y - k.y) > 3 || o.immuneT > 0 || o.fallT > 0) return;
         if (this.block(j)) return;
-        const push = (RULES.whiskPush * (1 - (0.55 * r) / RULES.whiskRadius)) / (r || 1);
+        const push = (RULES.whiskPush / Math.sqrt(this.specs[j]!.mass) * (1 - (0.55 * r) / RULES.whiskRadius)) / (r || 1);
         o.vx += x * push; o.vz += z * push; o.vy += 2.5; o.bumpT = 0.45; o.immuneT = 1; o.drift = 0; o.charge = 0; o.tier = 0; this.pushState(j); this.emit('shoved', j, 0, i);
       });
       const near = (m: { x: number; y: number; z: number; owner: number }) => Math.hypot(m.x - k.x, m.z - k.z) < RULES.whiskRadius && Math.abs(m.y - k.y) < 3;
@@ -426,7 +430,7 @@ export class Sim {
       this.states.forEach((k, i) => {
         if (!this.active[i] || m.life <= 0 || k.fallT > 0 || (m.arm > 0 && i === m.owner) || (k.x - m.x) ** 2 + (k.z - m.z) ** 2 > RULES.butterRadius ** 2 || Math.abs(k.y - m.y) > 1.2 || k.immuneT > 0) return;
         m.life = 0; if (this.block(i)) return;
-        k.slickT = RULES.slick; k.immuneT = RULES.hitImmunity; k.wy += (this.random() < 0.5 ? -1 : 1) * 4.5; this.pushState(i); this.emit('slip', i, 0, m.owner);
+        k.slickT = RULES.slick * this.specs[i]!.scrub; k.immuneT = RULES.hitImmunity; k.wy += (this.random() < 0.5 ? -1 : 1) * 4.5; this.pushState(i); this.emit('slip', i, 0, m.owner);
       });
     }
     if (this.butters.some((m) => m.life <= 0)) this.butters = this.butters.filter((m) => m.life > 0);
@@ -458,7 +462,11 @@ export class Sim {
     });
     this.order.forEach((i, n) => { this.states[i]!.place = n + 1; });
     if (this.phase !== 'race' || this.mode !== 'race') return;
-    let first = Infinity, all = true; this.states.forEach((k, i) => { if (k.finish) first = Math.min(first, k.finish); else if (this.active[i]) all = false; });
-    if (all || this.tick - this.raceTick > first + FINISH_WINDOW * HZ) this.phase = 'done';
+    if (this.timeLeft() <= 0 || this.states.every((k, i) => k.finish || !this.active[i])) this.phase = 'done';
+  }
+  /** Seconds until the race is called: a fixed limit, or a short window once the first kart is home. */
+  timeLeft() {
+    if (this.mode !== 'race' || this.phase !== 'race') return Infinity; let end = this.laps * LAP_LIMIT * HZ;
+    for (const k of this.states) if (k.finish) end = Math.min(end, k.finish + FINISH_WINDOW * HZ); return (end - (this.tick - this.raceTick)) / HZ;
   }
 }

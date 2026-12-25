@@ -2,9 +2,26 @@
 
 24 December 2026. Apple M4, 16 GB, macOS (Darwin 24.6), Google Chrome, production build unless noted. Three.js 0.188.0, Rapier 0.21.0, PeerJS 1.5.5.
 
+## Kart ratings, pace and rivals update
+
+Latest changes. Where figures below differ, these apply.
+
+- **Pace.** Top speed 36 to 31, boost 50 to 42, turning rate at top speed down about 17%, slower steering build-up. A bot lap takes about 18 s, was 15 s.
+- **Ratings.** Speed, acceleration, weight, handling and traction, 1 to 5, 15 points per kart (`src/game/sim/karts.ts`). Weight is real mass in the physics. Average bot laps by kart: 17.7 to 18.6 s.
+- **Race limit.** 60 s per lap, so 3 minutes for a race, and 30 s after the first finisher. Results now open even for a player who did not finish; before, that player was stuck. Time trial and practice stay open-ended.
+- **Rivals.** Easy, Normal (default) and Hard. Bots hold less than top speed, make mistakes, skip some pads, and settle at different distances around the player. They never exceed their kart's own limits. Places of simulated players over three races each (`SWEEP=1 pnpm vitest run tests/balance.test.ts`); real players are pending:
+
+| Player | Easy | Normal | Hard |
+| --- | --- | --- | --- |
+| Beginner | 2, 2, 1 | 3, 7, 6 | 8, 8, 7 |
+| Average | 1, 6, 1 | 3, 3, 3 | 7, 8, 5 |
+| Good | 1, 1, 1 | 3, 3, 1 | 5, 7, 4 |
+
+- 54 of 54 tests, type-check, build and a full solo race pass. Three two-player relay races at 60 ms round trip pass; one had 2 position jumps, the others none.
+
 ## Realistic rendering update
 
-Latest changes. Where figures below differ, these apply. Other captures in `docs/captures` show the earlier look; `realistic.jpg` shows this one.
+Other captures in `docs/captures` show the earlier look; `realistic.jpg` shows this one.
 
 - **Light.** The kitchen's bounced light is path-traced offline (`scripts/assets/light.mjs`) and stored in a 66 x 20 x 50 grid. Used on every tier.
 - **Surfaces.** Scanned oak, walnut, plaster and cloth, lacquered bodywork and metal.

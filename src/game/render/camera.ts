@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu';
 import * as T from '../sim/track';
+import { tuning } from '../sim/tuning';
 import type { Pose } from '../session/base';
 import type { KartState, KartView } from '../sim/types';
 
@@ -19,7 +20,7 @@ export class ChaseCamera {
     if (k.hitT <= 0) this.yaw += wrapA(target - this.yaw) * (1 - Math.exp(-(this.reduced ? 9 : 6.5) * dt));
     const falling = k.fallT > 0; if (!falling) this.height = damp(this.height, p.y, v.grounded ? 14 : 7, dt);
     const boosting = k.boostT > 0 || k.jetT > 0; this.boost = damp(this.boost, boosting ? 1 : 0, boosting ? 11 : 2.4, dt);
-    const speed = Math.min(1, Math.max(0, v.speed) / 36), dir = this.back ? -1 : 1;
+    const speed = Math.min(1, Math.max(0, v.speed) / tuning.topSpeed), dir = this.back ? -1 : 1;
     const dist = this.distance + (this.reduced ? 0 : speed * 0.3 + this.boost * 0.35);
     // Look a little into the next bend; T.curvature is positive for right-handers.
     const i = Math.floor(T.wrap(k.s + 26 + speed * 22)); this.side = damp(this.side, T.curvature[i]! * 26 * speed, 2.6, dt);

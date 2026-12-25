@@ -49,7 +49,7 @@ export class Game {
   async solo(mode: Mode) {
     if (this.state.busy) return; this.audio.unlock(); this.set({ busy: 'solo', mode }); const mine: Racer = { name: this.state.settings.name || 'You', kart: this.state.kart, bot: false }; const others = CAST.filter((c) => c.name !== this.state.kart).map((c) => ({ name: c.name, kart: c.name, bot: true }));
     // The player starts sixth: a pack to chase, and room to recover from the start.
-    const racers = mode === 'race' ? [...others.slice(0, 5), mine, ...others.slice(5)] : [mine]; applyPreset(this.state.settings.preset); const s = new LocalSession(racers, racers.indexOf(mine), mode, { skill: 0.72 }); if (qs().has('autopilot')) s.autopilot = new Bot(s.me, 0.9); await this.enter(s);
+    const racers = mode === 'race' ? [...others.slice(0, 5), mine, ...others.slice(5)] : [mine]; applyPreset(this.state.settings.preset); const s = new LocalSession(racers, racers.indexOf(mine), mode, { level: this.state.settings.rivals }); if (qs().has('autopilot')) s.autopilot = new Bot(s.me, 0.9); await this.enter(s);
   }
   async online(host: boolean, code = '') {
     if (this.state.busy) return; this.audio.unlock(); this.set({ busy: 'online', mode: 'race' }); applyPreset('Default'); this.room?.close();
@@ -72,7 +72,7 @@ export class Game {
   private handle(s: Session, ev: SimEvent[], dt: number) {
     for (const e of ev) { this.audio.event(e, s.me); for (const f of this.eventCbs) f(e); if (e.kart === s.me || e.other === s.me) { if (e.type === 'rail' || e.type === 'bump') this.controls.vibrate(Math.min(1, e.value / 14), 90); else if (e.type === 'hit') this.controls.vibrate(1, 260); else if (e.type === 'boost' || e.type === 'jet' || e.type === 'pad') this.controls.vibrate(0.45, 140); else if (e.type === 'land' && e.value > 4) this.controls.vibrate(0.35, 60); } }
     const k = s.sim.states[s.me]!; if (s.sim.mode === 'trial' && ev.some((e) => e.type === 'lap' && e.kart === s.me)) { const b = this.state.settings.trialBest; if (!b || k.best < b) this.update({ trialBest: k.best }); }
-    if (k.finish > 0 && s.sim.mode === 'race') { this.resultsDelay += dt; const all = s.sim.phase === 'done'; if (this.state.screen === 'race' && this.resultsDelay > 2.6) { this.controls.enabled = false; this.set({ screen: 'results', results: this.standings(s) }); } else if (this.state.screen === 'results' && (this.finishedAt += dt) > (all ? 1e9 : 0.5)) { this.finishedAt = 0; this.set({ results: this.standings(s) }); } else if (all && this.state.screen === 'results' && this.state.results.some((r) => !r.time)) this.set({ results: this.standings(s) }); }
+    if ((k.finish > 0 || s.sim.phase === 'done') && s.sim.mode === 'race' && s !== this.menuSession) { this.resultsDelay += dt; const all = s.sim.phase === 'done'; if (this.state.screen === 'race' && this.resultsDelay > 2.6) { this.controls.enabled = false; this.set({ screen: 'results', results: this.standings(s) }); } else if (this.state.screen === 'results' && (this.finishedAt += dt) > (all ? 1e9 : 0.5)) { this.finishedAt = 0; this.set({ results: this.standings(s) }); } else if (all && this.state.screen === 'results' && this.state.results.some((r) => !r.time)) this.set({ results: this.standings(s) }); }
   }
   standings(s = this.session!): Result[] { return s.racers.map((r, i) => ({ i, name: r.name, kart: r.kart, time: s.sim.states[i]!.finish / 120, best: s.sim.states[i]!.best / 120, me: i === s.me, place: s.sim.states[i]!.place })).sort((a, b) => a.place - b.place); }
   /** Everything the verification scripts read. */

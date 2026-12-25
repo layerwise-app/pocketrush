@@ -4,7 +4,7 @@ import { bloom } from 'three/examples/jsm/tsl/display/BloomNode.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import * as T from '../sim/track';
 import { RULES } from '../sim/items';
-import { KART_SCALE } from '../sim/tuning';
+import { KART_SCALE, tuning } from '../sim/tuning';
 import type { Session, Pose } from '../session/base';
 import type { SimEvent } from '../sim/types';
 import { CAST, loadKitchen, type KartName } from './assets';
@@ -157,7 +157,7 @@ export class Stage {
       else if (this.poses[s.me]) this.chase.update(this.camera, this.poses[s.me]!, sim.states[s.me]!, sim.views[s.me]!, dt);
     } else { const a = this.now * 0.035; this.camera.position.set(-100 + Math.sin(a) * 88, 21, 6 + Math.cos(a) * 78); this.camera.lookAt(-100, 4, 4); }
     for (const r of this.rings) { r.t += dt; r.mesh.visible = r.t < 0.45; if (r.mesh.visible) { const f = r.t / 0.45; r.mesh.scale.setScalar(1 + RULES.whiskRadius * (1 - (1 - f) ** 2)); (r.mesh.userData.u as { value: number }).value = 1 - f; } }
-    const mine = s && !this.orbit ? s.sim.views[s.me]!.speed : 0, want = this.chase.reduced || this.chase.back || !mine ? 0 : Math.max(0, Math.min(1, (mine - 24) / 14)) * 0.3 + this.chase.boost * 0.7;
+    const mine = s && !this.orbit ? s.sim.views[s.me]!.speed : 0, want = this.chase.reduced || this.chase.back || !mine ? 0 : Math.max(0, Math.min(1, (mine - tuning.topSpeed * 0.67) / (tuning.topSpeed * 0.39))) * 0.3 + this.chase.boost * 0.7;
     this.rushNow += (want - this.rushNow) * (1 - Math.exp(-(want > this.rushNow ? 12 : 4) * dt)); this.rush.value = this.rushNow * 0.17; this.look.shutter.value = this.chase.reduced ? 0 : 0.55 + this.rushNow * 0.5; this.lines.update(this.camera, mine, this.rushNow, dt);
     if (this.boxes) this.placePickups(dt); this.glow.update(dt); this.dust.update(dt); this.aimSun();
   }

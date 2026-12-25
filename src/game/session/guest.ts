@@ -15,7 +15,7 @@ export class GuestSession extends Session {
   private seq = 0; private history: Mark[] = []; private ring: Snapshot[] = []; private seen = new Set<number>(); private sub = 0; private offsetTicks = 0; private synced = false; private delay = 7; private lastAt = 0; private laps: { finish: number; lapTick: number; best: number; last: number }[] = []; autopilot: Bot | null = null;
   rtt = 0; jitter = 0; corrections: number[] = []; warps = 0; replays = 0; lost = 0; lastTick = 0; stale = 0; extrapolated = 0; warpLog: object[] = []; private lastState = '';
   constructor(racers: Racer[], me: number, public link: Link, laps?: number) {
-    super(); this.me = me; this.attach(new Sim({ karts: racers.length, mode: 'race', authority: false, laps }), racers); this.laps = racers.map(() => ({ finish: 0, lapTick: 0, best: 0, last: 0 })); this.sim.driven = racers.map((_, i) => i === me); this.bind(link);
+    super(); this.me = me; this.attach(new Sim({ karts: racers.length, models: racers.map((r) => r.kart), mode: 'race', authority: false, laps }), racers); this.laps = racers.map(() => ({ finish: 0, lapTick: 0, best: 0, last: 0 })); this.sim.driven = racers.map((_, i) => i === me); this.bind(link);
   }
   bind(link: Link) { this.link = link; link.onFast = (b) => { const s = decodeSnapshot(b); if (s && s.karts.length === this.racers.length) this.receive(s); }; this.synced = false; this.history = []; this.sub = 0; }
   hostEvents(list: unknown) {

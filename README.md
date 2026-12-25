@@ -27,7 +27,7 @@ Keys can be changed in Settings.
 
 ## Layout
 
-- `src/game/sim`: the game itself, with no rendering. 120 Hz fixed step. Handling numbers and presets are in `tuning.ts`, item rules in `items.ts`. Boost pads are listed in `track.ts` (`PADS`), jump ramps next to them (`RAMPS`).
+- `src/game/sim`: the game itself, with no rendering. 120 Hz fixed step. Handling numbers and presets are in `tuning.ts`, kart ratings in `karts.ts`, rival levels in `bot.ts`, item rules in `items.ts`. Boost pads are listed in `track.ts` (`PADS`), jump ramps next to them (`RAMPS`).
 - `src/game/session`: local, host and guest races behind one interface.
 - `src/game/net`: packet codec, WebRTC link, rooms. Setup: [docs/multiplayer.md](docs/multiplayer.md).
 - `src/game/render`, `audio`, `input`, `ui`. In `render`, `surface.ts` holds the materials, `hair.ts` grows the drivers' fur, `light.ts` reads the baked room light and `post.ts` is the full WebGPU frame used on High.

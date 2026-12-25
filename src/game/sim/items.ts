@@ -5,7 +5,7 @@ export const RULES = {
   starCap: 10, starSpeed: 0.0045, starLoss: 3, hitImmunity: 2.6, hitTime: 0.95, hitSpeedKeep: 0.42,
   shield: 8, magnet: 6, magnetRadius: 15,
   butterRadius: 2.3, butterLife: 24, butterArm: 0.45, slick: 1.05, maxButter: 16,
-  berrySpeed: 68, berryLife: 5, berryBounces: 5, berryRadius: 1.75, berryOwnerSafe: 0.35, maxBerries: 12,
+  berrySpeed: 58, berryLife: 5, berryBounces: 5, berryRadius: 1.75, berryOwnerSafe: 0.35, maxBerries: 12,
   whiskRadius: 10, whiskPush: 15,
   respawn: 0.75, protection: 1.8
 } as const;

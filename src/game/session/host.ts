@@ -1,4 +1,4 @@
-import { Bot } from '../sim/bot';
+import { Bot, skillFor } from '../sim/bot';
 import { Sim } from '../sim/sim';
 import { neutral, type Input } from '../sim/types';
 import { address, decodeInput, encodeSnapshot, fromFrame, type Frame } from '../net/codec';
@@ -30,8 +30,8 @@ type Seat = { link: Link | null; queue: InputQueue; bot: Bot | null };
 export class HostSession extends Session {
   seats: Seat[]; private serial = 0; private bytes = 0; private since = now(); uploadKbps = 0; packetBytes = 0; autopilot: Bot | null = null;
   constructor(racers: Racer[], links: (Link | null)[], seed: number, laps?: number) {
-    super(); this.me = 0; this.attach(new Sim({ karts: racers.length, mode: 'race', seed, laps }), racers);
-    this.seats = racers.map((r, i) => ({ link: links[i] ?? null, queue: new InputQueue(), bot: r.bot ? new Bot(i, 0.9 - i * 0.05, seed + i) : null })); this.seats.forEach((s, i) => { if (s.link) this.connect(i, s.link); });
+    super(); this.me = 0; this.attach(new Sim({ karts: racers.length, models: racers.map((r) => r.kart), mode: 'race', seed, laps }), racers);
+    this.seats = racers.map((r, i) => ({ link: links[i] ?? null, queue: new InputQueue(), bot: r.bot ? new Bot(i, skillFor('Normal', i), seed + i, racers.flatMap((q, j) => (q.bot ? [] : [j]))) : null })); this.seats.forEach((s, i) => { if (s.link) this.connect(i, s.link); });
   }
   connect(i: number, link: Link) { const s = this.seats[i]!; s.link = link; s.queue = new InputQueue(); s.bot = null; link.onFast = (b) => { s.queue.push(b); }; }
   /** A bot keeps an absent player's kart moving until they return. */
