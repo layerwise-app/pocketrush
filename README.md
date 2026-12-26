@@ -1,3 +1,5 @@
+<a href="https://layerwise.app"><img src="https://layerwise.app/powered-by.png" alt="Powered by Layerwise" width="174" height="28" /></a>
+
 # Pocket Rush
 
 A browser kart racer on a kitchen table. Three.js WebGPU, Rapier physics, PeerJS multiplayer, TanStack Start.

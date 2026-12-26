@@ -46,7 +46,7 @@ function Menu({ game, s }: { game: Game; s: UiState }) {
   return <div className='pr-menu'>
     <div className='pr-side'><h1 className='pr-logo'>Pocket <span>Rush</span></h1>
       <nav className='pr-modes' aria-label='Play'><button className='pr-btn primary big' disabled={!!s.busy} onClick={go(() => void game.solo('race'))}>Race<small>Three laps, seven rivals</small></button><button className='pr-btn big' disabled={!!s.busy} onClick={go(() => game.set({ modal: 'join' }))}>Play with friends<small>Private room for 2 to 8</small></button><div className='pr-row'><button className='pr-btn' disabled={!!s.busy} onClick={go(() => void game.solo('trial'))}>Time trial{s.settings.trialBest > 0 && <small>{clock(s.settings.trialBest / 120)}</small>}</button><button className='pr-btn' disabled={!!s.busy} onClick={go(() => void game.solo('practice'))}>Practice</button></div></nav>
-      <div className='pr-links'><button onClick={() => { game.audio.ui('ui-move'); game.set({ modal: 'settings' }); }}>Settings and controls</button><button onClick={() => { game.audio.ui('ui-move'); game.set({ modal: 'credits' }); }}>Credits</button></div></div>
+      <div className='pr-links'><button onClick={() => { game.audio.ui('ui-move'); game.set({ modal: 'settings' }); }}>Settings and controls</button><button onClick={() => { game.audio.ui('ui-move'); game.set({ modal: 'credits' }); }}>Credits</button><a href='https://layerwise.app' target='_blank' rel='noreferrer'>Powered by Layerwise</a></div></div>
     <Racers game={game} s={s} /></div>;
 }
 function Join({ game, s }: { game: Game; s: UiState }) {
